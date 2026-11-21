@@ -10,4 +10,8 @@ urlpatterns = [
         "",
         include("videos.urls"),
     ),
+    path(
+        "blogs/",
+        include("articles.urls"),
+    ),
 ]
