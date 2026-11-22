@@ -5,6 +5,7 @@
         "dotenv",
         "iueebrza",
         "makemigrations",
+        "maxres",
         "runserver",
         "sqlparse",
         "tzdata",

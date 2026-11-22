@@ -23,6 +23,15 @@ if not SECRET_KEY:
     else:
         raise ImproperlyConfigured("SECRET_KEY must be set when DEBUG=False.")
 
+YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY", "")
+if not YOUTUBE_API_KEY:
+    if DEBUG:
+        YOUTUBE_API_KEY = (
+            "youtube-insecure-local-development-kay-change-before-deployment"
+        )
+    else:
+        raise ImproperlyConfigured("YOUTUBE_API_KEY must be set in the .env file")
+
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.getenv("ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
