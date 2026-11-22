@@ -17,14 +17,24 @@
         Explore. Analyze. Learn. Create. Share.
     </p>
 
-    <form method="get"
+    <form method="post"
         class="flex bg-gray-900 focus-within:bg-gray-950 text-indigo-500 font-semibold rounded-lg overflow-hidden">
-        <input type="text" name="link" id="link" placeholder="Paste a video link to get started..." required
-            class="grow outline-none px-3 py-2 placeholder:text-gray-500 placeholder:font-normal">
-        <button type="submit" class="px-3 py-2 hover:bg-indigo-500 hover:text-black cursor-pointer">
+
+        {% csrf_token %}
+
+        <input type="url" name="link" id="link" value="{{ submitted_url|default:'' }}"
+            placeholder="Paste a YouTube video link..." required
+            class="grow min-w-0 outline-none px-3 py-2 placeholder:text-gray-500 placeholder:font-normal">
+
+        <button type="submit" class="px-4 py-2 hover:bg-indigo-500 hover:text-black cursor-pointer">
             <i class="fa-solid fa-wand-magic-sparkles"></i>
         </button>
     </form>
+
+    {% if error %}
+    <p class="mt-3 text-sm text-red-400">{{ error }}</p>
+    {% endif %}
+
 
     <div class="my-3 flex gap-2 flex-wrap">
         <span class="py-1 px-3 bg-gray-900 text-gray-400 font-semibold rounded-full text-sm">
@@ -48,13 +58,50 @@
     <div class="grid grid-cols-1 md:grid-cols-[2fr_2fr_1fr] gap-4">
 
         <!-- video -->
-        <div class="min-w-0 h-64 md:h-52 rounded-lg overflow-hidden bg-black">
-            <video src="./public/01.mp4" controls muted poster class="w-full aspect-video rounded-lg"></video>
+        {% if video %}
+        <div class="min-w-0">
+            <div class="aspect-video rounded-lg overflow-hidden bg-black">
+                <iframe src="https://www.youtube-nocookie.com/embed/{{ video.youtube_id }}" title="{{ video.title }}"
+                    class="w-full h-full" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" muted>
+                </iframe>
+            </div>
         </div>
+        {% else %}
+        <div class="min-w-0 h-64 md:h-52 rounded-lg overflow-hidden bg-black">
+            <video src="" controls muted poster class="w-full aspect-video rounded-lg"></video>
+        </div>
+        {% endif %}
 
         <!-- analysis -->
         <div class="min-w-0 flex flex-col gap-3">
-            <span class="bg-emerald-500 text-black text-sm rounded-full px-3 w-fit">Analysis Complete</span>
+            {% if video %}
+            <span class="bg-emerald-500 text-black text-sm rounded-full px-3 w-fit">
+                Video Data Retrieved
+            </span>
+
+            <h3 class="font-semibold text-lg capitalize truncate">
+                {{ video.title }}
+            </h3>
+
+            <p class="text-gray-400 text-sm line-clamp-2">
+                {{ video.description|default:"No description available." }}
+            </p>
+
+            <!-- metadata -->
+            <div class="flex flex-wrap gap-2 text-sm capitalize">
+                <span class="bg-gray-900 text-gray-400 rounded-full px-3">
+                    {{ video.view_count|default:0 }} views
+                </span>
+                {% if video.duration_seconds %}
+                <span class="bg-gray-900 text-gray-400 rounded-full px-3">
+                    {{ video.duration_seconds }} seconds
+                </span>
+                {% endif %}
+            </div>
+            {% else %}
+            <span class="bg-red-400/20 text-red-400 text-sm rounded-full px-3 w-fit">
+                Progress shows here
+            </span>
 
             <h3 class="font-semibold text-lg capitalize truncate">
                 The title of the video is shown here
@@ -71,6 +118,7 @@
                 <span class="bg-gray-900 text-gray-400 rounded-full px-3">256K views</span>
                 <span class="bg-gray-900 text-gray-400 rounded-full px-3">12 min</span>
             </div>
+            {% endif %}
 
             <!-- actions -->
             <div class="flex flex-wrap gap-2">
@@ -91,7 +139,41 @@
         <!-- source info -->
         <div class="min-w-0 space-y-2">
             <h3 class="font-semibold border-b pb-1 border-gray-500/30 text-indigo-500">Quick Info.</h3>
+            {% if video %}
+            <div class="flex flex-col gap-1">
+                <div>
+                    <span class="text-gray-400 text-sm">CHANNEL</span>
+                    <p class="truncate capitalize">
+                        {{ video.channel_title }}
+                    </p>
+                </div>
 
+                <div>
+                    <span class="text-gray-400 text-sm">PUBLISHED</span>
+                    <p class="truncate capitalize">
+                        {% if video.published_at %}
+                        {{ video.published_at|date:"M d, Y" }}
+                        {% else %}
+                        Unknown
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div>
+                    <span class="text-gray-400 text-xs">VIDEO ID</span>
+                    <p class="text-sm break-all">{{ video.youtube_id }}</p>
+                </div>
+
+                <!-- <div>
+                    <span class="text-gray-400 text-sm">TAGS</span>
+                    <div class="flex gap-1 flex-wrap overflow-hidden text-sm">
+                        <span>#keyword</span>
+                        <span>#keyword</span>
+                        <span>#keyword</span>
+                    </div>
+                </div> -->
+            </div>
+            {% else %}
             <div class="flex flex-col gap-1">
                 <div>
                     <span class="text-gray-400 text-sm">CHANNEL</span>
@@ -104,15 +186,11 @@
                 </div>
 
                 <div>
-                    <span class="text-gray-400 text-sm">TAGS</span>
-                    <div class="flex gap-1 flex-wrap overflow-hidden text-sm">
-                        <span>#keyword</span>
-                        <span>#keyword</span>
-                        <span>#keyword</span>
-                        <!-- no more than 3 keywords -->
-                    </div>
+                    <span class="text-gray-400 text-xs">VIDEO ID</span>
+                    <p class="text-sm break-all">X.Y.Z.</p>
                 </div>
             </div>
+            {% endif %}
         </div>
 
     </div>

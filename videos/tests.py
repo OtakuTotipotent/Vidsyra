@@ -1,5 +1,6 @@
 from django.test import SimpleTestCase
 
+from videos.services.video import parse_youtube_duration
 from videos.services.youtube import (
     InvalidYouTubeURLError,
     extract_video_id,
@@ -50,3 +51,20 @@ class YouTubeURLTests(SimpleTestCase):
     def test_empty_url(self):
         with self.assertRaises(InvalidYouTubeURLError):
             extract_video_id("")
+
+
+class YouTubeDurationTests(SimpleTestCase):
+    def test_minutes_and_seconds(self):
+        self.assertEqual(parse_youtube_duration("PT12M30S"), 750)
+
+    def test_hours_minutes_and_seconds(self):
+        self.assertEqual(parse_youtube_duration("PT1H2M3S"), 3723)
+
+    def test_days(self):
+        self.assertEqual(parse_youtube_duration("P1DT2H"), 93600)
+
+    def test_zero_duration(self):
+        self.assertEqual(parse_youtube_duration("PT0S"), 0)
+
+    def test_invalid_duration(self):
+        self.assertIsNone(parse_youtube_duration("invalid"))
