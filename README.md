@@ -1,49 +1,63 @@
 # Vidsyra
 
-Unlock the Intelligence Behind Every Video — Explore. Analyze. Learn. Create. Share.
+Unlock the intelligence behind every video — explore, analyze, learn, create, and share.
 
-## Project Setup
+Vidsyra is a Django application for turning YouTube videos into accessible, structured articles. The project is currently establishing its core models, URL handling, page rendering, and AI generation foundation.
 
-Run these commands from the directory containing `manage.py`:
+## Technology
+
+- Django and Django Templates
+- SQLite for local development
+- Tailwind CSS with the compiled stylesheet at `static/css/output.css`
+- Python virtual environment
+
+## Local Setup
+
+Run the following commands from the directory containing `manage.py`:
 
 ```powershell
-# Activate the virtual environment
+# Create and activate the virtual environment
+py -m venv .venv
 .venv\Scripts\Activate.ps1
 
-# Install Python dependencies
+# Install dependencies
 pip install -r requirements.txt
 
-# Create your local environment file
+# Create local environment configuration
 Copy-Item .env.example .env
 
-# Check the project configuration
+# Validate the Django project
 python manage.py check
 
-# Create migrations
+# Create and apply database migrations
 python manage.py makemigrations
-
-# Apply migrations and create an admin user
 python manage.py migrate
+
+# Create an administrator account
 python manage.py createsuperuser
 
-# Start Django
+# Start the development server
 python manage.py runserver
 ```
 
-## Apps Responsibilities
+## Project Structure
 
-- `config`: Django project configuration and root URL routing. It is the project package, not a feature app.
-- `accounts`: User model and account/authentication concerns.
-- `videos`: YouTube video records, transcript records, and YouTube URL parsing/integration.
+- `config`: Django project settings and root URL routing.
+- `accounts`: Custom user model and account/authentication concerns.
+- `videos`: YouTube video records, transcript records, and YouTube URL parsing.
 - `articles`: Generated article storage, blog listing, and article detail pages.
-- `generation`: AI generation job tracking, prompt orchestration, and provider integrations.
+- `generation`: AI generation jobs, prompt orchestration, and provider integrations.
+- `templates`: Server-rendered Django page templates and reusable partials.
+- `static`: Tailwind source and compiled CSS assets.
 
 ## Database
 
-SQLite is the active database for the first implementation. Do not switch databases while the initial schema is being built. The custom `accounts.User` model is configured; keep `AUTH_USER_MODEL` in place before the first migration.
+SQLite is the configured database for initial development. The custom `accounts.User` model is enabled through `AUTH_USER_MODEL`; keep this setting in place until migrations are created and applied.
 
 ## Frontend
 
-Django Templates are used for server-rendered pages. Tailwind CSS is built into `static/css/output.css`, which is the stylesheet path referenced by `templates/partials/head.html`.
+The application uses Django Templates for server-rendered pages. `templates/partials/head.html` references `static/css/output.css`, so rebuild or update the Tailwind stylesheet when changing styles.
 
-The current YouTube URL parser validates supported URL formats only. Metadata retrieval, transcript retrieval, and AI generation will be added as separate service steps. No generated content is faked by this foundation.
+## Current Status
+
+The YouTube URL parser validates supported URL formats. Video metadata retrieval, transcript retrieval, provider-backed AI generation, and end-to-end publishing are separate implementation steps. The foundation does not include fabricated videos or generated articles.
