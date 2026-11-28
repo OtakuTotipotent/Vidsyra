@@ -8,14 +8,6 @@ urlpatterns = [
     ),
     path(
         "",
-        include("videos.urls"),
-    ),
-    path(
-        "blogs/",
-        include("articles.urls"),
-    ),
-    path(
-        "generation/",
-        include("generation.urls"),
+        include("vidsyra.urls"),
     ),
 ]

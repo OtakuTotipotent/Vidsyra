@@ -1,44 +1,20 @@
 import os
 from pathlib import Path
 
-from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
-
-def env_bool(name: str, default: bool = False) -> bool:
-    value = os.getenv(name)
-    if value is None:
-        return default
-    return value.strip().lower() in {"1", "true", "yes", "on"}
-
-
-DEBUG = env_bool("DEBUG", default=True)
+DEBUG = True
+YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY")
 SECRET_KEY = os.getenv("SECRET_KEY")
-if not SECRET_KEY:
-    if DEBUG:
-        SECRET_KEY = "django-insecure-local-development-key-change-before-deployment"
-    else:
-        raise ImproperlyConfigured("SECRET_KEY must be set when DEBUG=False.")
-
-YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY", "")
-if not YOUTUBE_API_KEY:
-    if DEBUG:
-        YOUTUBE_API_KEY = (
-            "youtube-insecure-local-development-kay-change-before-deployment"
-        )
-    else:
-        raise ImproperlyConfigured("YOUTUBE_API_KEY must be set in the .env file")
-
-OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "")
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "openrouter/free")
 
 ALLOWED_HOSTS = [
-    host.strip()
-    for host in os.getenv("ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
-    if host.strip()
+    "127.0.0.1",
+    "localhost",
 ]
 
 # Application definition
@@ -51,10 +27,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     # Vidsyra applications
-    "accounts.apps.AccountsConfig",
-    "videos.apps.VideosConfig",
-    "articles.apps.ArticlesConfig",
-    "generation.apps.GenerationConfig",
+    "django.apps.VidsyraConfig",
 ]
 
 MIDDLEWARE = [
@@ -95,10 +68,6 @@ DATABASES = {
     }
 }
 
-# Set before the first migrate. The custom user currently keeps Django's
-# username-based authentication and adds a unique email address.
-AUTH_USER_MODEL = "accounts.User"
-
 AUTH_PASSWORD_VALIDATORS = [
     {
         "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"
@@ -109,7 +78,7 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 LANGUAGE_CODE = "en-us"
-TIME_ZONE = os.getenv("TIME_ZONE", "UTC")
+TIME_ZONE = "UTC"
 USE_I18N = True
 USE_TZ = True
 
