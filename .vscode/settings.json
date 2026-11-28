@@ -6,6 +6,7 @@
         "iueebrza",
         "makemigrations",
         "maxres",
+        "OPENROUTER",
         "runserver",
         "sqlparse",
         "tzdata",

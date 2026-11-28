@@ -32,6 +32,9 @@ if not YOUTUBE_API_KEY:
     else:
         raise ImproperlyConfigured("YOUTUBE_API_KEY must be set in the .env file")
 
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "")
+OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "openrouter/free")
+
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.getenv("ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")

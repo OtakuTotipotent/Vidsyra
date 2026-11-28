@@ -122,18 +122,29 @@
 
             <!-- actions -->
             <div class="flex flex-wrap gap-2">
-                <a href="#" class="bg-indigo-600 px-3 py-1 rounded-md hover:bg-indigo-500">
-                    Download
+
+                {% if transcript %}
+                <form method="post" action="{% url 'generation:generate-blog' video.id %}">
+                    {% csrf_token %}
+
+                    <button type="submit" class="bg-indigo-600 px-3 py-1 rounded-md hover:bg-indigo-500">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>
+                        Generate Blog
+                    </button>
+                </form>
+                {% else %}
+                <span class="text-gray-500 text-sm">
+                    English transcript required for blog generation.
+                </span>
+                {% endif %}
+
+                <a href="{{ video.url }}" target="_blank" rel="noopener noreferrer"
+                    class="border border-indigo-500 text-indigo-400 px-3 py-1 rounded-md hover:opacity-80">
+                    Watch on YouTube
                 </a>
 
-                <a href="#" class="border border-indigo-500 text-indigo-400 px-3 py-1 rounded-md hover:opacity-80">
-                    Get Blog
-                </a>
-
-                <a href="#" class="border border-indigo-500 text-indigo-400 px-3 py-1 rounded-md hover:opacity-80">
-                    Share
-                </a>
             </div>
+
         </div>
 
         <!-- source info -->
@@ -195,17 +206,16 @@
 
     </div>
 
-    <!-- transcript output -->
+    <!-- transcript -->
     {% if transcript %}
-    <section class="border-t border-gray-500/30 pt-5 space-y-3">
+    <div class="border-t border-gray-500/30 pt-5 space-y-3">
 
         <div class="flex items-center justify-between flex-wrap gap-2">
             <h3 class="font-semibold text-indigo-500">
-                Video Transcript
+                English Transcript
             </h3>
 
-            <span class="text-xs text-gray-400 uppercase">
-                {{ transcript.language_code }} |
+            <span class="text-xs text-gray-400">
                 {{ transcript.source }}
             </span>
         </div>
@@ -215,14 +225,85 @@
                 View full transcript
             </summary>
 
-            <div class="mt-4 text-sm text-gray-300 whitespace-pre-wrap leading-relaxed max-h-125 overflow-y-auto">
-                {{ transcript.text }}
-            </div>
+            <div class="mt-4 text-sm text-gray-300 whitespace-pre-wrap leading-relaxed max-h-125 overflow-y-auto">{{
+                transcript.text }}</div>
         </details>
 
-    </section>
-
+    </div>
     {% elif transcript_error %}
+    <p class="text-sm text-amber-400">
+        {{ transcript_error }}
+    </p>
+    {% endif %}
+
+    {% if generation_error %}
+    <p class="text-sm text-red-400">
+        {{ generation_error }}
+    </p>
+    {% endif %}
+
+    <!-- generated article preview -->
+    {% if generated_article %}
+    <div class="border-t border-gray-500/30 pt-5 space-y-4">
+
+        <div class="flex justify-between items-center gap-3 flex-wrap">
+            <h2 class="text-xl font-bold text-indigo-500">
+                {{ generated_article.title }}
+            </h2>
+
+            <span class="text-xs bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full">
+                Draft Generated
+            </span>
+        </div>
+
+        <p class="text-gray-400">
+            {{ generated_article.summary }}
+        </p>
+
+        <div>
+            <h3 class="font-semibold text-indigo-400 mb-2">
+                Introduction
+            </h3>
+
+            <p class="text-gray-300 leading-relaxed">
+                {{ generated_article.introduction }}
+            </p>
+        </div>
+
+        <div>
+            <h3 class="font-semibold text-indigo-400 mb-2">
+                Key Takeaways
+            </h3>
+
+            <ul class="list-disc pl-6 space-y-1 text-gray-300">
+                {% for takeaway in generated_article.key_takeaways %}
+                <li>{{ takeaway }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        {% for section in generated_article.sections %}
+        <div>
+            <h3 class="font-semibold text-indigo-400 mb-2">
+                {{ section.heading }}
+            </h3>
+
+            <p class="text-gray-300 leading-relaxed whitespace-pre-line">
+                {{ section.content }}
+            </p>
+        </div>
+        {% endfor %}
+
+        <p class="text-xs text-gray-500">
+            {{ generated_article.reading_time_minutes }} min read
+            · Saved as draft
+        </p>
+
+    </div>
+    {% endif %}
+
+
+    {% if transcript_error %}
     <section class="border-t border-gray-500/30 pt-5">
         <h3 class="font-semibold text-indigo-500">
             Video Transcript

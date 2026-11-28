@@ -14,4 +14,8 @@ urlpatterns = [
         "blogs/",
         include("articles.urls"),
     ),
+    path(
+        "generation/",
+        include("generation.urls"),
+    ),
 ]

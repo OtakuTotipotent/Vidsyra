@@ -139,18 +139,38 @@ class YouTubeTranscriptTests(TestCase):
         )
 
     @patch("videos.services.transcript.YouTubeTranscriptApi")
-    def test_falls_back_to_available_language(self, api_class):
-        api, transcript_list = self.create_mock_api()
+    def test_translates_available_language_to_english(self, api_class):
+        api = MagicMock()
         api_class.return_value = api
 
+        source_transcript = MagicMock()
+        source_transcript.is_translatable = True
+
+        translated_transcript = MagicMock()
+        translated_transcript.is_generated = False
+
+        source_transcript.translate.return_value = translated_transcript
+
+        fetched = MagicMock()
+        fetched.to_raw_data.return_value = [
+            {"text": "This is the English translation.", "start": 0, "duration": 3},
+        ]
+        translated_transcript.fetch.return_value = fetched
+
+        transcript_list = MagicMock()
         transcript_list.find_transcript.side_effect = NoTranscriptFound()
-        transcript_list.__iter__.return_value = iter(
-            [transcript_list.find_transcript.return_value]
-        )
+        transcript_list.__iter__.return_value = iter([source_transcript])
+        api.list.return_value = transcript_list
 
         transcript = fetch_and_save_transcript(self.video)
 
         self.assertEqual(transcript.language_code, "en")
+        self.assertEqual(
+            transcript.text,
+            "This is the English translation.",
+        )
+        self.assertEqual(transcript.source, "youtube_translated")
+        source_transcript.translate.assert_called_once_with("en")
 
     @patch("videos.services.transcript.YouTubeTranscriptApi")
     def test_raises_error_when_no_transcript_exists(self, api_class):
