@@ -195,6 +195,45 @@
 
     </div>
 
+    <!-- transcript output -->
+    {% if transcript %}
+    <section class="border-t border-gray-500/30 pt-5 space-y-3">
+
+        <div class="flex items-center justify-between flex-wrap gap-2">
+            <h3 class="font-semibold text-indigo-500">
+                Video Transcript
+            </h3>
+
+            <span class="text-xs text-gray-400 uppercase">
+                {{ transcript.language_code }} |
+                {{ transcript.source }}
+            </span>
+        </div>
+
+        <details class="bg-gray-950/40 rounded-lg p-4">
+            <summary class="cursor-pointer text-indigo-400">
+                View full transcript
+            </summary>
+
+            <div class="mt-4 text-sm text-gray-300 whitespace-pre-wrap leading-relaxed max-h-125 overflow-y-auto">
+                {{ transcript.text }}
+            </div>
+        </details>
+
+    </section>
+
+    {% elif transcript_error %}
+    <section class="border-t border-gray-500/30 pt-5">
+        <h3 class="font-semibold text-indigo-500">
+            Video Transcript
+        </h3>
+
+        <p class="text-sm text-amber-400 mt-2">
+            {{ transcript_error }}
+        </p>
+    </section>
+    {% endif %}
+
     <!-- output suggestions -->
     <div class="border-t border-gray-500/30 pt-5 space-y-4">
 
