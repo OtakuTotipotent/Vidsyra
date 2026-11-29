@@ -17,12 +17,12 @@
         >Home</a
       >
       <a
-        href="{% url 'articles:blogs' %}"
+        href="{% url 'blogs' %}"
         class="px-2 {% if url_name == 'blogs' or url_name == 'blog-details' %}text-indigo-400 font-semibold{% else %}text-white hover:text-indigo-400{% endif %}"
         >Blogs</a
       >
       <a
-        href="#"
+        href="{% url 'about' %}"
         class="px-2 text-white hover:text-indigo-400 hidden sm:inline-block"
         >About</a
       >

@@ -1,16 +1,11 @@
 {
     "cSpell.words": [
-        "asgiref",
         "createsuperuser",
         "dotenv",
-        "iueebrza",
+        "endwith",
         "makemigrations",
-        "maxres",
         "OPENROUTER",
         "runserver",
-        "sqlparse",
-        "tzdata",
-        "Vidsyra",
-        "youtu"
+        "Vidsyra"
     ]
 }

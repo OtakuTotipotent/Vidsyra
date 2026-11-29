@@ -27,7 +27,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     # Vidsyra applications
-    "django.apps.VidsyraConfig",
+    "vidsyra",
 ]
 
 MIDDLEWARE = [
