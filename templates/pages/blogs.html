@@ -22,14 +22,14 @@
     </p>
 
     <!-- Search -->
-    <form action="#" method="get"
+    <form action="{% url 'blogs' %}" method="get"
         class="flex max-w-xl mx-auto bg-gray-900 border border-gray-700/50 focus-within:border-indigo-500/50 rounded-xl overflow-hidden">
 
         <span class="px-4 py-3 text-gray-500">
             <i class="fa-solid fa-magnifying-glass"></i>
         </span>
 
-        <input type="search" name="q" placeholder="Search articles, topics, and keywords..."
+        <input type="search" name="q" value="{{ search_query }}" placeholder="Search articles, topics, and keywords..."
             class="grow min-w-0 outline-none bg-transparent py-3 text-sm placeholder:text-gray-500">
 
         <button type="submit" class="px-5 bg-indigo-600 hover:bg-indigo-500 transition-colors cursor-pointer">
@@ -37,6 +37,11 @@
         </button>
 
     </form>
+    {% if search_query %}
+    <p class="mx-auto max-w-xl text-left text-sm text-amber-300" role="status">
+        Search is not connected to an article database yet. Your query has been kept while the article library is being built.
+    </p>
+    {% endif %}
 </section>
 
 <!-- Featured article -->
@@ -105,7 +110,7 @@
                     </div>
                 </div>
 
-                <a href="./blog-details.html"
+                <a href="{% url 'blog-details' %}"
                     class="text-indigo-400 hover:text-indigo-300 text-sm font-semibold whitespace-nowrap">
                     Read Article
                     <i class="fa-solid fa-arrow-right ml-1"></i>
@@ -134,44 +139,37 @@
 
     <div class="flex flex-wrap gap-2">
 
-        <a href="#" class="bg-indigo-600 text-white px-4 py-2 rounded-full text-sm font-semibold">
+        <a href="{% url 'blogs' %}" class="bg-indigo-600 text-white px-4 py-2 rounded-full text-sm font-semibold" aria-current="page">
             All Articles
         </a>
 
-        <a href="#"
-            class="bg-gray-900 hover:bg-indigo-600/20 hover:text-indigo-400 border border-gray-700/50 px-4 py-2 rounded-full text-sm transition-colors">
+        <span class="pointer-events-none bg-gray-900 hover:bg-indigo-600/20 hover:text-indigo-400 border border-gray-700/50 px-4 py-2 rounded-full text-sm transition-colors opacity-60" aria-disabled="true" title="Category filters will be available with the article library">
             Artificial Intelligence
-        </a>
+        </span>
 
-        <a href="#"
-            class="bg-gray-900 hover:bg-indigo-600/20 hover:text-indigo-400 border border-gray-700/50 px-4 py-2 rounded-full text-sm transition-colors">
+        <span class="pointer-events-none bg-gray-900 hover:bg-indigo-600/20 hover:text-indigo-400 border border-gray-700/50 px-4 py-2 rounded-full text-sm transition-colors opacity-60" aria-disabled="true" title="Category filters will be available with the article library">
             Technology
-        </a>
+        </span>
 
-        <a href="#"
-            class="bg-gray-900 hover:bg-indigo-600/20 hover:text-indigo-400 border border-gray-700/50 px-4 py-2 rounded-full text-sm transition-colors">
+        <span class="pointer-events-none bg-gray-900 hover:bg-indigo-600/20 hover:text-indigo-400 border border-gray-700/50 px-4 py-2 rounded-full text-sm transition-colors opacity-60" aria-disabled="true" title="Category filters will be available with the article library">
             Science
-        </a>
+        </span>
 
-        <a href="#"
-            class="bg-gray-900 hover:bg-indigo-600/20 hover:text-indigo-400 border border-gray-700/50 px-4 py-2 rounded-full text-sm transition-colors">
+        <span class="pointer-events-none bg-gray-900 hover:bg-indigo-600/20 hover:text-indigo-400 border border-gray-700/50 px-4 py-2 rounded-full text-sm transition-colors opacity-60" aria-disabled="true" title="Category filters will be available with the article library">
             Education
-        </a>
+        </span>
 
-        <a href="#"
-            class="bg-gray-900 hover:bg-indigo-600/20 hover:text-indigo-400 border border-gray-700/50 px-4 py-2 rounded-full text-sm transition-colors">
+        <span class="pointer-events-none bg-gray-900 hover:bg-indigo-600/20 hover:text-indigo-400 border border-gray-700/50 px-4 py-2 rounded-full text-sm transition-colors opacity-60" aria-disabled="true" title="Category filters will be available with the article library">
             Research
-        </a>
+        </span>
 
-        <a href="#"
-            class="bg-gray-900 hover:bg-indigo-600/20 hover:text-indigo-400 border border-gray-700/50 px-4 py-2 rounded-full text-sm transition-colors">
+        <span class="pointer-events-none bg-gray-900 hover:bg-indigo-600/20 hover:text-indigo-400 border border-gray-700/50 px-4 py-2 rounded-full text-sm transition-colors opacity-60" aria-disabled="true" title="Category filters will be available with the article library">
             Business
-        </a>
+        </span>
 
-        <a href="#"
-            class="bg-gray-900 hover:bg-indigo-600/20 hover:text-indigo-400 border border-gray-700/50 px-4 py-2 rounded-full text-sm transition-colors">
+        <span class="pointer-events-none bg-gray-900 hover:bg-indigo-600/20 hover:text-indigo-400 border border-gray-700/50 px-4 py-2 rounded-full text-sm transition-colors opacity-60" aria-disabled="true" title="Category filters will be available with the article library">
             Productivity
-        </a>
+        </span>
 
     </div>
 
@@ -205,7 +203,7 @@
         <article
             class="group rounded-xl overflow-hidden border border-gray-700/50 bg-gray-900/60 hover:border-indigo-500/60 transition-colors">
 
-            <a href="#" class="block">
+            <a href="{% url 'blog-details' %}" class="block">
 
                 <div
                     class="h-48 bg-linear-to-br from-indigo-950 to-blue-950 flex items-center justify-center relative overflow-hidden">
@@ -247,7 +245,7 @@
                     Editorial Team
                 </span>
 
-                <a href="#" class="text-indigo-400 font-semibold hover:text-indigo-300">
+                <a href="{% url 'blog-details' %}" class="text-indigo-400 font-semibold hover:text-indigo-300">
                     Read More →
                 </a>
 
@@ -259,7 +257,7 @@
         <article
             class="group rounded-xl overflow-hidden border border-gray-700/50 bg-gray-900/60 hover:border-indigo-500/60 transition-colors">
 
-            <a href="#" class="block">
+            <a href="{% url 'blog-details' %}" class="block">
 
                 <div
                     class="h-48 bg-linear-to-br from-emerald-950 to-teal-950 flex items-center justify-center relative overflow-hidden">
@@ -301,7 +299,7 @@
                     Editorial Team
                 </span>
 
-                <a href="#" class="text-indigo-400 font-semibold hover:text-indigo-300">
+                <a href="{% url 'blog-details' %}" class="text-indigo-400 font-semibold hover:text-indigo-300">
                     Read More →
                 </a>
 
@@ -313,7 +311,7 @@
         <article
             class="group rounded-xl overflow-hidden border border-gray-700/50 bg-gray-900/60 hover:border-indigo-500/60 transition-colors">
 
-            <a href="#" class="block">
+            <a href="{% url 'blog-details' %}" class="block">
 
                 <div
                     class="h-48 bg-linear-to-br from-amber-950 to-orange-950 flex items-center justify-center relative overflow-hidden">
@@ -355,7 +353,7 @@
                     Editorial Team
                 </span>
 
-                <a href="#" class="text-indigo-400 font-semibold hover:text-indigo-300">
+                <a href="{% url 'blog-details' %}" class="text-indigo-400 font-semibold hover:text-indigo-300">
                     Read More →
                 </a>
 
@@ -367,7 +365,7 @@
         <article
             class="group rounded-xl overflow-hidden border border-gray-700/50 bg-gray-900/60 hover:border-indigo-500/60 transition-colors">
 
-            <a href="#" class="block">
+            <a href="{% url 'blog-details' %}" class="block">
 
                 <div
                     class="h-48 bg-linear-to-br from-violet-950 to-purple-950 flex items-center justify-center relative overflow-hidden">
@@ -409,7 +407,7 @@
                     Editorial Team
                 </span>
 
-                <a href="#" class="text-indigo-400 font-semibold hover:text-indigo-300">
+                <a href="{% url 'blog-details' %}" class="text-indigo-400 font-semibold hover:text-indigo-300">
                     Read More →
                 </a>
 
@@ -421,7 +419,7 @@
         <article
             class="group rounded-xl overflow-hidden border border-gray-700/50 bg-gray-900/60 hover:border-indigo-500/60 transition-colors">
 
-            <a href="#" class="block">
+            <a href="{% url 'blog-details' %}" class="block">
 
                 <div
                     class="h-48 bg-linear-to-br from-cyan-950 to-sky-950 flex items-center justify-center relative overflow-hidden">
@@ -463,7 +461,7 @@
                     Editorial Team
                 </span>
 
-                <a href="#" class="text-indigo-400 font-semibold hover:text-indigo-300">
+                <a href="{% url 'blog-details' %}" class="text-indigo-400 font-semibold hover:text-indigo-300">
                     Read More →
                 </a>
 
@@ -475,7 +473,7 @@
         <article
             class="group rounded-xl overflow-hidden border border-gray-700/50 bg-gray-900/60 hover:border-indigo-500/60 transition-colors">
 
-            <a href="#" class="block">
+            <a href="{% url 'blog-details' %}" class="block">
 
                 <div
                     class="h-48 bg-linear-to-br from-rose-950 to-pink-950 flex items-center justify-center relative overflow-hidden">
@@ -517,7 +515,7 @@
                     Editorial Team
                 </span>
 
-                <a href="#" class="text-indigo-400 font-semibold hover:text-indigo-300">
+                <a href="{% url 'blog-details' %}" class="text-indigo-400 font-semibold hover:text-indigo-300">
                     Read More →
                 </a>
 
@@ -530,32 +528,31 @@
     <!-- Pagination -->
     <div class="flex flex-wrap justify-center items-center gap-2 pt-6">
 
-        <a href="#"
-            class="px-3 py-2 rounded-lg border border-gray-700 text-gray-500 hover:text-white hover:border-indigo-500">
+        <span aria-disabled="true" class="pointer-events-none rounded-lg border border-gray-700 px-3 py-2 text-gray-500 opacity-60">
             <i class="fa-solid fa-chevron-left"></i>
-        </a>
+        </span>
 
-        <a href="#" class="px-4 py-2 rounded-lg bg-indigo-600 text-white font-semibold">
+        <span aria-current="page" class="rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white">
             1
-        </a>
+        </span>
 
-        <a href="#" class="px-4 py-2 rounded-lg border border-gray-700 hover:bg-indigo-600/20 hover:border-indigo-500">
+        <span aria-disabled="true" class="pointer-events-none rounded-lg border border-gray-700 px-4 py-2 opacity-60">
             2
-        </a>
+        </span>
 
-        <a href="#" class="px-4 py-2 rounded-lg border border-gray-700 hover:bg-indigo-600/20 hover:border-indigo-500">
+        <span aria-disabled="true" class="pointer-events-none rounded-lg border border-gray-700 px-4 py-2 opacity-60">
             3
-        </a>
+        </span>
 
         <span class="text-gray-500 px-1">...</span>
 
-        <a href="#" class="px-4 py-2 rounded-lg border border-gray-700 hover:bg-indigo-600/20 hover:border-indigo-500">
+        <span aria-disabled="true" class="pointer-events-none rounded-lg border border-gray-700 px-4 py-2 opacity-60">
             10
-        </a>
+        </span>
 
-        <a href="#" class="px-3 py-2 rounded-lg border border-gray-700 hover:text-white hover:border-indigo-500">
+        <span aria-disabled="true" class="pointer-events-none rounded-lg border border-gray-700 px-3 py-2 opacity-60">
             <i class="fa-solid fa-chevron-right"></i>
-        </a>
+        </span>
 
     </div>
 
@@ -576,20 +573,8 @@
         discoveries, and technology insights.
     </p>
 
-    <form action="#" method="post" class="flex flex-col sm:flex-row max-w-md mx-auto gap-2">
-
-        <input type="email" name="email" placeholder="Enter your email address" required
-            class="grow min-w-0 bg-gray-950 border border-gray-700 rounded-lg px-4 py-3 outline-none focus:border-indigo-500 text-sm placeholder:text-gray-500">
-
-        <button type="submit"
-            class="bg-indigo-600 hover:bg-indigo-500 px-5 py-3 rounded-lg font-semibold text-sm transition-colors">
-            Subscribe
-        </button>
-
-    </form>
-
-    <p class="text-xs text-gray-500">
-        No spam. Just knowledge worth exploring.
+    <p class="mx-auto max-w-xl text-sm text-gray-400">
+        Newsletter subscriptions will be available when Vidsyra's account and email services are connected.
     </p>
 </section>
 

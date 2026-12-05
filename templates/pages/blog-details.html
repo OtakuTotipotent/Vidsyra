@@ -6,13 +6,13 @@
 <!-- breadcrumb -->
 <div class="my-6 flex flex-wrap items-center gap-2 text-sm text-gray-500">
 
-    <a href="../index.html" class="hover:text-indigo-400">
+    <a href="{% url 'home' %}" class="hover:text-indigo-400">
         Home
     </a>
 
     <i class="fa-solid fa-chevron-right text-xs"></i>
 
-    <a href="./blogs.html" class="hover:text-indigo-400">
+    <a href="{% url 'blogs' %}" class="hover:text-indigo-400">
         Blogs
     </a>
 
@@ -119,14 +119,14 @@
 
     <div class="flex flex-wrap items-center gap-2">
 
-        <button type="button" class="px-3 py-2 rounded-lg bg-gray-900 hover:bg-gray-800 text-sm text-gray-300">
+        <button type="button" disabled title="Article bookmarking will be available in a later phase" class="cursor-not-allowed rounded-lg bg-gray-900 px-3 py-2 text-sm text-gray-500 opacity-70">
 
             <i class="fa-regular fa-bookmark mr-1"></i>
             Save Article
 
         </button>
 
-        <button type="button" class="px-3 py-2 rounded-lg bg-gray-900 hover:bg-gray-800 text-sm text-gray-300">
+        <button type="button" disabled title="Article sharing will be available in a later phase" class="cursor-not-allowed rounded-lg bg-gray-900 px-3 py-2 text-sm text-gray-500 opacity-70">
 
             <i class="fa-solid fa-share-nodes mr-1"></i>
             Share
@@ -742,7 +742,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
-                <a href="#"
+                <a href="{% url 'blogs' %}"
                     class="group flex gap-3 p-3 rounded-xl bg-gray-900/60 border border-gray-700/50 hover:border-indigo-500/50 transition-colors">
 
                     <div class="w-24 aspect-square shrink-0 rounded-lg bg-indigo-950 flex items-center justify-center">
@@ -769,7 +769,7 @@
 
                 </a>
 
-                <a href="#"
+                <a href="{% url 'blogs' %}"
                     class="group flex gap-3 p-3 rounded-xl bg-gray-900/60 border border-gray-700/50 hover:border-indigo-500/50 transition-colors">
 
                     <div class="w-24 aspect-square shrink-0 rounded-lg bg-purple-950 flex items-center justify-center">
@@ -869,7 +869,7 @@
                     and research from Vidsyra.
                 </p>
 
-                <a href="./blogs.html"
+                <a href="{% url 'blogs' %}"
                     class="block text-center mt-4 bg-indigo-600 hover:bg-indigo-500 rounded-lg px-3 py-2 text-sm font-semibold">
 
                     Explore Blogs
@@ -887,7 +887,7 @@
 <!-- bottom navigation -->
 <section class="my-12 border-t border-gray-700/50 pt-6 flex items-center justify-between gap-4">
 
-    <a href="./blogs.html" class="text-sm text-gray-400 hover:text-indigo-400">
+    <a href="{% url 'blogs' %}" class="text-sm text-gray-400 hover:text-indigo-400">
 
         <i class="fa-solid fa-arrow-left mr-2"></i>
         Back to Blogs

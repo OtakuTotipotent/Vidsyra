@@ -1,43 +1,18 @@
-{% extends 'base.html' %}
-
+{% extends "base.html" %}
 
 {% block main %}
+<section class="mx-auto mt-12 max-w-md rounded-2xl border border-gray-700/80 p-6 shadow-md sm:p-8">
+    <h1 class="text-center text-2xl font-bold text-indigo-400">Create your Vidsyra account</h1>
+    <p class="mt-3 rounded-lg border border-amber-400/20 bg-amber-500/10 px-3 py-2 text-center text-sm text-amber-200">
+        Account registration is not active yet. Google, Apple, and Microsoft sign-up will be introduced in the authentication phase.
+    </p>
 
-<form class="border border-gray-700/80 p-8 shadow-md rounded-2xl max-w-md w-full mt-16 space-y-4">
-    <h2 class="text-center text-indigo-500 font-bold text-2xl">Welcome to Vidsyra</h2>
-
-    <!-- email -->
-    <div class="flex flex-col gap-3">
-        <label for="email" class="font-medium">Email</label>
-        <input type="email" name="email" id="email" placeholder="Enter a valid email here" required
-            class="bg-gray-900/50 focus:bg-gray-900 font-semibold rounded-sm px-3 py-2 placeholder:text-gray-500 placeholder:font-normal outline-none text-center">
+    <div class="mt-6 space-y-3">
+        <button type="button" disabled class="w-full cursor-not-allowed rounded-lg border border-gray-700 px-4 py-3 text-sm font-semibold text-gray-500 opacity-70">Continue with Google — coming soon</button>
+        <button type="button" disabled class="w-full cursor-not-allowed rounded-lg border border-gray-700 px-4 py-3 text-sm font-semibold text-gray-500 opacity-70">Continue with Apple — coming soon</button>
+        <button type="button" disabled class="w-full cursor-not-allowed rounded-lg border border-gray-700 px-4 py-3 text-sm font-semibold text-gray-500 opacity-70">Continue with Microsoft — coming soon</button>
     </div>
 
-    <!-- username -->
-    <div class="flex flex-col gap-3">
-        <label for="username" class="font-medium">Username</label>
-        <input type="text" name="username" id="username" placeholder="Enter a unique username here" required
-            class="bg-gray-900/50 focus:bg-gray-900 font-semibold rounded-sm px-3 py-2 placeholder:text-gray-500 placeholder:font-normal outline-none text-center">
-    </div>
-
-    <!-- password -->
-    <div class="flex flex-col gap-3">
-        <label for="password" class="font-medium">Password</label>
-        <input type="password" name="password" id="password" placeholder="Enter a strong password here" required
-            class="bg-gray-900/50 focus:bg-gray-900 font-semibold rounded-sm px-3 py-2 placeholder:text-gray-500 placeholder:font-normal outline-none text-center">
-    </div>
-
-    <!-- confirmation -->
-    <div class="flex flex-col gap-3">
-        <label for="confirmation" class="font-medium">Password Confirmation</label>
-        <input type="password" name="confirmation" id="confirmation" placeholder="Enter your password again here"
-            required
-            class="bg-gray-900/50 focus:bg-gray-900 font-semibold rounded-sm px-3 py-2 placeholder:text-gray-500 placeholder:font-normal outline-none text-center">
-    </div>
-
-    <!-- button -->
-    <button type="submit"
-        class="w-full mt-4 font-semibold rounded-sm px-2 py-2 border border-gray-500/40 cursor-pointer hover:border-indigo-500/50 hover:text-indigo-500">Signup</button>
-</form>
-
+    <p class="mt-5 text-center text-sm text-gray-400">Already have an account? <a href="{% url 'login' %}" class="font-semibold text-indigo-300 hover:text-indigo-200">Log in</a></p>
+</section>
 {% endblock main %}

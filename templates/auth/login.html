@@ -1,29 +1,29 @@
-{% extends 'base.html' %}
-
+{% extends "base.html" %}
 
 {% block main %}
+<section class="mx-auto mt-12 max-w-md rounded-2xl border border-gray-700/80 p-6 shadow-md sm:p-8">
+    <h1 class="text-center text-2xl font-bold text-indigo-400">Welcome back to Vidsyra</h1>
+    <p class="mt-3 rounded-lg border border-amber-400/20 bg-amber-500/10 px-3 py-2 text-center text-sm text-amber-200">
+        Sign-in is not active yet. Google, Apple, and Microsoft authentication will be implemented in the authentication phase.
+    </p>
 
-<!-- login form -->
-<form class="border border-gray-700/80 p-8 shadow-md rounded-2xl max-w-md w-full mt-16 space-y-4">
-    <h2 class="text-center text-indigo-500 font-bold text-2xl">Welcome back to Vidsyra</h2>
+    <form method="post" action="{% url 'login' %}" class="mt-6 space-y-4">
+        {% csrf_token %}
+        <div class="flex flex-col gap-2">
+            <label for="username" class="font-medium">Username or email</label>
+            <input type="text" name="username" id="username" autocomplete="username" disabled
+                placeholder="Authentication is coming soon"
+                class="rounded-lg border border-gray-700 bg-gray-900/50 px-3 py-2 text-center text-gray-500 outline-none">
+        </div>
+        <div class="flex flex-col gap-2">
+            <label for="password" class="font-medium">Password</label>
+            <input type="password" name="password" id="password" autocomplete="current-password" disabled
+                placeholder="Password sign-in is coming soon"
+                class="rounded-lg border border-gray-700 bg-gray-900/50 px-3 py-2 text-center text-gray-500 outline-none">
+        </div>
+        <button type="submit" disabled class="w-full cursor-not-allowed rounded-lg border border-gray-700 px-3 py-2 font-semibold text-gray-500 opacity-70">Log in — coming soon</button>
+    </form>
 
-    <!-- username -->
-    <div class="flex flex-col gap-3">
-        <label for="username" class="font-medium">Username</label>
-        <input type="text" name="username" id="username" placeholder="Enter your username here" required
-            class="bg-gray-900/50 focus:bg-gray-900 font-semibold rounded-sm px-3 py-2 placeholder:text-gray-500 placeholder:font-normal outline-none text-center">
-    </div>
-
-    <!-- password -->
-    <div class="flex flex-col gap-3">
-        <label for="password" class="font-medium">Password</label>
-        <input type="password" name="password" id="password" placeholder="Enter your password here" required
-            class="bg-gray-900/50 focus:bg-gray-900 font-semibold rounded-sm px-3 py-2 placeholder:text-gray-500 placeholder:font-normal outline-none text-center">
-    </div>
-
-    <!-- button -->
-    <button type="submit"
-        class="w-full mt-4 font-semibold rounded-sm px-2 py-2 border border-gray-500/40 cursor-pointer hover:border-indigo-500/50 hover:text-indigo-500">Login</button>
-</form>
-
+    <p class="mt-5 text-center text-sm text-gray-400">New to Vidsyra? <a href="{% url 'signup' %}" class="font-semibold text-indigo-300 hover:text-indigo-200">Create an account</a></p>
+</section>
 {% endblock main %}

@@ -19,8 +19,23 @@ urlpatterns = [
         name="blog-details",
     ),
     path(
-        "about",
+        "blogs/<slug:slug>/",
+        views.blog_details,
+        name="blog-detail",
+    ),
+    path(
+        "about/",
         views.about,
         name="about",
+    ),
+    path(
+        "login/",
+        views.login,
+        name="login",
+    ),
+    path(
+        "signup/",
+        views.signup,
+        name="signup",
     ),
 ]
