@@ -49,17 +49,20 @@ CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS")
 
 YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY", "").strip() or None
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "").strip() or None
-OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "openrouter/free").strip() or "openrouter/free"
+OPENROUTER_MODEL = (
+    os.getenv("OPENROUTER_MODEL", "openrouter/free").strip() or "openrouter/free"
+)
 
 # Application definition. Vidsyra intentionally remains a single feature app.
 INSTALLED_APPS = [
-    "django.contrib.admin",
-    "django.contrib.auth",
-    "django.contrib.contenttypes",
+    "vidsyra.apps.VidsyraConfig",
+    "config.apps.MongoAdminConfig",
+    "config.apps.MongoAuthConfig",
+    "config.apps.MongoContentTypesConfig",
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "vidsyra.apps.VidsyraConfig",
+    "django_mongodb_backend",
 ]
 
 MIDDLEWARE = [
@@ -93,12 +96,24 @@ TEMPLATES = [
 WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
 
-# SQLite remains the local development database for Phase 01. MongoDB is a
-# separate architecture decision and will be integrated in a later phase.
+# MongoDB Atlas configuration
+MONGODB_URI = os.getenv("MONGODB_URI", "").strip()
+MONGODB_NAME = os.getenv("MONGODB_NAME", "vidsyra").strip()
+
+if not MONGODB_URI:
+    raise ImproperlyConfigured(
+        "MONGODB_URI is missing. Configure it in your .env file."
+    )
+
+if not MONGODB_NAME:
+    raise ImproperlyConfigured("MONGODB_NAME cannot be empty.")
+
+
 DATABASES = {
     "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "ENGINE": "django_mongodb_backend",
+        "HOST": MONGODB_URI,
+        "NAME": MONGODB_NAME,
     }
 }
 
@@ -123,7 +138,14 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
-DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+DEFAULT_AUTO_FIELD = "django_mongodb_backend.fields.ObjectIdAutoField"
+
+# MongoDB-compatible migrations for Django contrib applications
+MIGRATION_MODULES = {
+    "admin": "mongo_migrations.admin",
+    "auth": "mongo_migrations.auth",
+    "contenttypes": "mongo_migrations.contenttypes",
+}
 
 # Baseline browser-security settings. HTTPS redirection is enabled by default
 # outside DEBUG; reverse-proxy deployments may override it in .env.
