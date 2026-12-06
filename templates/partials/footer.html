@@ -1,39 +1,58 @@
 <footer class="relative mt-16 border-t border-white/[0.07] bg-[#070a13]/80">
-    <div class="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-6 md:grid-cols-[1.5fr_1fr_1fr] lg:px-8 lg:py-14">
-        <div>
-            <a href="{% url 'home' %}" class="inline-flex items-center gap-2.5 font-extrabold tracking-[0.16em] text-white">
-                <span class="flex size-8 items-center justify-center rounded-lg bg-linear-to-br from-indigo-400 to-violet-600 text-sm text-white">V</span>
-                VIDSYRA
-            </a>
-            <p class="mt-4 max-w-sm text-sm leading-7 text-slate-400">
-                Turn video-based learning into something easier to explore, understand, revisit, and share.
-            </p>
-            <p class="mt-5 text-xs text-slate-600">Explore. Analyze. Learn. Create.</p>
-        </div>
-
-        <div>
-            <h2 class="text-sm font-bold text-white">Explore</h2>
-            <nav class="mt-4 flex flex-col items-start gap-3 text-sm text-slate-400" aria-label="Explore links">
-                <a href="{% url 'home' %}" class="footer-link">Home</a>
-                <a href="{% url 'articles' %}" class="footer-link">Articles</a>
-                <a href="{% url 'about' %}" class="footer-link">About Vidsyra</a>
-            </nav>
-        </div>
-
-        <div>
-            <h2 class="text-sm font-bold text-white">Account &amp; support</h2>
-            <nav class="mt-4 flex flex-col items-start gap-3 text-sm text-slate-400" aria-label="Account and support links">
-                <a href="{% url 'login' %}" class="footer-link">Log in</a>
-                <a href="{% url 'signup' %}" class="footer-link">Create an account</a>
-                <a href="{% url 'about' %}#contact" class="footer-link">Contact</a>
-            </nav>
-        </div>
+  <div
+    class="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-6 md:grid-cols-[1.5fr_1fr_1fr] lg:px-8 lg:py-14"
+  >
+    <div>
+      <a
+        href="{% url 'home' %}"
+        class="inline-flex items-center gap-2.5 font-extrabold tracking-[0.16em] text-white"
+      >
+        <span
+          class="flex size-8 items-center justify-center rounded-lg bg-linear-to-br from-indigo-400 to-violet-600 text-sm text-white"
+          >V</span
+        >
+        VIDSYRA
+      </a>
+      <p class="mt-4 max-w-sm text-sm leading-7 text-slate-400">
+        Turn video-based learning into something easier to explore, understand,
+        revisit, and share.
+      </p>
+      <p class="mt-5 text-xs text-slate-600">
+        Explore. Analyze. Learn. Create.
+      </p>
     </div>
 
-    <div class="border-t border-white/[0.06]">
-        <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-            <p>&copy; Vidsyra {% now "Y" %}. All rights reserved.</p>
-            <p>Built for curious minds.</p>
-        </div>
+    <div>
+      <h2 class="text-sm font-bold text-white">Explore</h2>
+      <nav
+        class="mt-4 flex flex-col items-start gap-3 text-sm text-slate-400"
+        aria-label="Explore links"
+      >
+        <a href="{% url 'home' %}" class="footer-link">Home</a>
+        <a href="{% url 'articles' %}" class="footer-link">Articles</a>
+        <a href="{% url 'about' %}" class="footer-link">About Vidsyra</a>
+      </nav>
     </div>
+
+    <div>
+      <h2 class="text-sm font-bold text-white">Account &amp; support</h2>
+      <nav
+        class="mt-4 flex flex-col items-start gap-3 text-sm text-slate-400"
+        aria-label="Account and support links"
+      >
+        <a href="{% url 'login' %}" class="footer-link">Log in</a>
+        <a href="{% url 'signup' %}" class="footer-link">Create an account</a>
+        <a href="{% url 'about' %}#contact" class="footer-link">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="border-t border-white/6">
+    <div
+      class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8"
+    >
+      <p>&copy; Vidsyra {% now "Y" %}. All rights reserved.</p>
+      <p>Built for curious minds.</p>
+    </div>
+  </div>
 </footer>
