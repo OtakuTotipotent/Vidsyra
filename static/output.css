@@ -115,6 +115,7 @@
     --radius-lg: 0.5rem;
     --radius-xl: 0.75rem;
     --radius-2xl: 1rem;
+    --radius-4xl: 2rem;
     --blur-sm: 8px;
     --blur-xl: 24px;
     --blur-3xl: 64px;
@@ -730,6 +731,9 @@
   .rounded-2xl {
     border-radius: var(--radius-2xl);
   }
+  .rounded-4xl {
+    border-radius: var(--radius-4xl);
+  }
   .rounded-\[1\.5rem\] {
     border-radius: 1.5rem;
   }
@@ -876,6 +880,12 @@
   .border-white {
     border-color: var(--color-white);
   }
+  .border-white\/8 {
+    border-color: color-mix(in srgb, #fff 8%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-white) 8%, transparent);
+    }
+  }
   .border-white\/10 {
     border-color: color-mix(in srgb, #fff 10%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -924,6 +934,18 @@
   .bg-amber-300 {
     background-color: var(--color-amber-300);
   }
+  .bg-amber-300\/5 {
+    background-color: color-mix(in srgb, oklch(87.9% 0.169 91.605) 5%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-amber-300) 5%, transparent);
+    }
+  }
+  .bg-amber-300\/6 {
+    background-color: color-mix(in srgb, oklch(87.9% 0.169 91.605) 6%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-amber-300) 6%, transparent);
+    }
+  }
   .bg-amber-300\/\[0\.05\] {
     background-color: color-mix(in srgb, oklch(87.9% 0.169 91.605) 5%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -956,6 +978,12 @@
   }
   .bg-emerald-300 {
     background-color: var(--color-emerald-300);
+  }
+  .bg-emerald-300\/4 {
+    background-color: color-mix(in srgb, oklch(84.5% 0.143 164.978) 4%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-300) 4%, transparent);
+    }
   }
   .bg-emerald-300\/\[0\.04\] {
     background-color: color-mix(in srgb, oklch(84.5% 0.143 164.978) 4%, transparent);
@@ -1062,6 +1090,12 @@
   .bg-rose-300 {
     background-color: var(--color-rose-300);
   }
+  .bg-rose-300\/6 {
+    background-color: color-mix(in srgb, oklch(81% 0.117 11.638) 6%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-rose-300) 6%, transparent);
+    }
+  }
   .bg-rose-300\/\[0\.06\] {
     background-color: color-mix(in srgb, oklch(81% 0.117 11.638) 6%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1100,6 +1134,30 @@
   }
   .bg-white {
     background-color: var(--color-white);
+  }
+  .bg-white\/2\.5 {
+    background-color: color-mix(in srgb, #fff 2.5%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 2.5%, transparent);
+    }
+  }
+  .bg-white\/3 {
+    background-color: color-mix(in srgb, #fff 3%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 3%, transparent);
+    }
+  }
+  .bg-white\/4 {
+    background-color: color-mix(in srgb, #fff 4%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 4%, transparent);
+    }
+  }
+  .bg-white\/6 {
+    background-color: color-mix(in srgb, #fff 6%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 6%, transparent);
+    }
   }
   .bg-white\/\[0\.03\] {
     background-color: color-mix(in srgb, #fff 3%, transparent);

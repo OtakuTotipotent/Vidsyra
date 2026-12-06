@@ -8,7 +8,7 @@
 
         <div class="hidden items-center gap-1 md:flex">
             <a href="{% url 'home' %}" class="nav-link {% if url_name == 'home' %}nav-link-active{% endif %}" {% if url_name == 'home' %}aria-current="page"{% endif %}>Home</a>
-            <a href="{% url 'blogs' %}" class="nav-link {% if url_name == 'blogs' or url_name == 'blog-details' or url_name == 'blog-detail' %}nav-link-active{% endif %}" {% if url_name == 'blogs' or url_name == 'blog-details' or url_name == 'blog-detail' %}aria-current="page"{% endif %}>Articles</a>
+            <a href="{% url 'articles' %}" class="nav-link {% if url_name == 'articles' or url_name == 'article-details' or url_name == 'article-detail' %}nav-link-active{% endif %}" {% if url_name == 'articles' or url_name == 'article-details' or url_name == 'article-detail' %}aria-current="page"{% endif %}>Articles</a>
             <a href="{% url 'about' %}" class="nav-link {% if url_name == 'about' %}nav-link-active{% endif %}" {% if url_name == 'about' %}aria-current="page"{% endif %}>About</a>
         </div>
 
@@ -23,7 +23,7 @@
             </summary>
             <div class="absolute right-0 top-12 z-50 w-56 rounded-2xl border border-white/10 bg-[#111629] p-2 shadow-2xl shadow-black/50">
                 <a href="{% url 'home' %}" class="mobile-nav-link">Home</a>
-                <a href="{% url 'blogs' %}" class="mobile-nav-link">Articles</a>
+                <a href="{% url 'articles' %}" class="mobile-nav-link">Articles</a>
                 <a href="{% url 'about' %}" class="mobile-nav-link">About</a>
                 <div class="my-2 border-t border-white/10"></div>
                 <a href="{% url 'login' %}" class="mobile-nav-link">Log in</a>

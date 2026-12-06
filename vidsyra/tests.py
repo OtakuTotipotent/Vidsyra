@@ -15,8 +15,8 @@ class PageRenderingTests(TestCase):
         self.assertFalse(response.context["link_validated"])
         self.assertIsNone(response.context["youtube_video_id"])
 
-    def test_blogs_page_renders(self):
-        response = self.client.get(reverse("blogs"))
+    def test_articles_page_renders(self):
+        response = self.client.get(reverse("articles"))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Explore. Discover.")
 

@@ -41,16 +41,16 @@ def home(request):
     return render(request, "home.html", context)
 
 
-def blogs(request):
+def articles(request):
     """Render the current editorial/article collection prototype."""
     context = {
         "page_title": "Explore Articles and Insights",
         "search_query": request.GET.get("q", "").strip(),
     }
-    return render(request, "pages/blogs.html", context)
+    return render(request, "pages/articles.html", context)
 
 
-def blog_details(request, slug=None):
+def article_details(request, slug=None):
     """Render the current article-details prototype.
 
     The optional slug route is ready for database-backed articles in a later
@@ -60,7 +60,7 @@ def blog_details(request, slug=None):
         "page_title": "Understanding Artificial Intelligence",
         "article_slug": slug,
     }
-    return render(request, "pages/blog-details.html", context)
+    return render(request, "pages/article-details.html", context)
 
 
 def about(request):
@@ -86,5 +86,8 @@ def signup(request):
     return render(
         request,
         "auth/signup.html",
-        {"page_title": "Create your Vidsyra account", "authentication_available": False},
+        {
+            "page_title": "Create your Vidsyra account",
+            "authentication_available": False,
+        },
     )
