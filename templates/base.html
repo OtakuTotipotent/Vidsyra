@@ -1,22 +1,18 @@
 {% load static %}
-
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="scroll-smooth">
     {% include "partials/head.html" %}
-
-    <body id="top" class="min-h-screen bg-linear-to-b from-gray-900 via-indigo-950 to-gray-900 font-sans text-gray-100 antialiased selection:bg-indigo-500 selection:text-gray-950">
-        <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-lg focus:bg-indigo-500 focus:px-4 focus:py-2 focus:text-gray-950">
-            Skip to content
-        </a>
+    <body id="top" class="min-h-screen bg-[#080b16] font-sans text-slate-100 antialiased selection:bg-indigo-400 selection:text-slate-950">
+        <div class="site-ambient" aria-hidden="true"></div>
+        <a href="#main-content" class="skip-link">Skip to content</a>
 
         {% include "partials/navbar.html" %}
 
-        <main id="main-content" class="mx-auto min-h-[60vh] w-full max-w-6xl p-4">
+        <main id="main-content" class="relative mx-auto min-h-[65vh] w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
             {% if messages %}
-                <div class="mx-auto mt-4 max-w-4xl space-y-2" aria-live="polite">
+                <div class="mx-auto mb-5 max-w-4xl space-y-2" aria-live="polite">
                     {% for message in messages %}
-                        <div class="rounded-lg border border-indigo-400/20 bg-indigo-500/10 px-4 py-3 text-sm text-indigo-200">
+                        <div class="rounded-xl border border-indigo-300/15 bg-indigo-400/10 px-4 py-3 text-sm text-indigo-100">
                             {{ message }}
                         </div>
                     {% endfor %}
@@ -29,6 +25,5 @@
         {% include "partials/footer.html" %}
 
         {% block javascript %}{% endblock javascript %}
-        
     </body>
 </html>

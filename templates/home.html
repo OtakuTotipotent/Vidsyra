@@ -1,324 +1,167 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 {% load static %}
 
-
 {% block main %}
+<section class="home-hero relative overflow-hidden rounded-[2rem] border border-indigo-300/10 bg-[#11162a]/80 px-5 py-8 shadow-2xl shadow-indigo-950/20 sm:px-8 sm:py-12 lg:px-12 lg:py-16">
+    <div class="hero-orb hero-orb-one" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-two" aria-hidden="true"></div>
 
-<marquee class="text-gray-400 select-none cursor-default">
-    Welcome to Vidsyra — learn more from the videos you watch.
-</marquee>
+    <div class="relative z-10 grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12">
+        <div class="max-w-3xl">
+            <span class="eyebrow"><span class="size-1.5 rounded-full bg-emerald-400"></span> A smarter way to learn from video</span>
+            <h1 class="mt-6 text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                Unlock the Intelligence Behind Every Video.
+            </h1>
+            <p class="mt-5 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
+                Turn a YouTube link into a clearer learning experience. Explore ideas, follow concepts, and build knowledge beyond the play button.
+            </p>
 
-<!-- user inputs -->
-<section class="w-full my-5 p-3 sm:p-6 border border-gray-700/50 rounded-xl">
-    <h1 class="font-bold text-xl sm:text-3xl text-indigo-500">
-        Unlock the Intelligence Behind Every Video.
-    </h1>
-
-    <p class="text-gray-400 py-2 font-semibold">
-        Explore. Analyze. Learn. Create. Share.
-    </p>
-
-    <form method="post" action="{% url 'home' %}" data-video-input
-        class="flex overflow-hidden rounded-lg bg-gray-900 font-semibold text-indigo-400 focus-within:bg-gray-950">
-
-        {% csrf_token %}
-
-        <input type="url" name="link" id="link" value="{{ submitted_url|default:'' }}"
-            placeholder="Paste a YouTube video link..." required
-            class="grow min-w-0 outline-none px-3 py-2 placeholder:text-gray-500 placeholder:font-normal">
-
-        <button type="submit" aria-label="Validate YouTube video link"
-            class="cursor-pointer px-4 py-2 transition-colors hover:bg-indigo-500 hover:text-gray-950 disabled:cursor-wait disabled:opacity-60">
-            <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
-        </button>
-    </form>
-
-    {% if error %}
-    <p class="mt-3 rounded-lg border border-red-400/20 bg-red-500/10 px-3 py-2 text-sm text-red-300" role="alert">{{ error }}</p>
-    {% elif link_validated %}
-    <p class="mt-3 rounded-lg border border-emerald-400/20 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-300" role="status">
-        This looks like a valid YouTube video URL. A preview is ready below; video analysis will be added in the next phase.
-    </p>
-    {% endif %}
-
-
-    <div class="my-3 flex gap-2 flex-wrap">
-        <span class="py-1 px-3 bg-gray-900 text-gray-400 font-semibold rounded-full text-sm">
-            AI Insights
-        </span>
-        <span class="py-1 px-3 bg-gray-900 text-gray-400 font-semibold rounded-full text-sm">
-            Video Tools
-        </span>
-        <span class="py-1 px-3 bg-gray-900 text-gray-400 font-semibold rounded-full text-sm">
-            Creator Intelligence
-        </span>
-    </div>
-</section>
-
-<!-- loader -->
-<div id="loading-circle" class="load"></div>
-
-<!-- user outputs -->
-<section class="my-5 w-full space-y-6 rounded-xl border border-gray-700/50 p-3 sm:p-6">
-    <!-- output interface -->
-    <div class="grid grid-cols-1 gap-4 md:grid-cols-[2fr_2fr_1fr]">
-        <!-- video preview -->
-        <div class="min-w-0">
-            {% if video %}
-            <div class="aspect-video overflow-hidden rounded-lg bg-black">
-                <iframe
-                    src="https://www.youtube-nocookie.com/embed/{{ video.youtube_id }}"
-                    title="{{ video.title|default:'YouTube video preview' }}"
-                    class="h-full w-full"
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen
-                    referrerpolicy="strict-origin-when-cross-origin"></iframe>
-            </div>
-            {% elif youtube_video_id %}
-            <div class="aspect-video overflow-hidden rounded-lg bg-black">
-                <iframe
-                    src="https://www.youtube-nocookie.com/embed/{{ youtube_video_id }}"
-                    title="YouTube video preview"
-                    class="h-full w-full"
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen
-                    referrerpolicy="strict-origin-when-cross-origin"></iframe>
-            </div>
-            {% else %}
-            <div class="flex aspect-video items-center justify-center rounded-lg border border-gray-800 bg-gray-950/60">
-                <div class="text-center text-gray-600">
-                    <i class="fa-brands fa-youtube mb-3 text-5xl" aria-hidden="true"></i>
-                    <p class="text-sm">Your video preview will appear here.</p>
+            <form method="post" action="{% url 'home' %}" data-video-input class="mt-8 max-w-2xl">
+                {% csrf_token %}
+                <label for="link" class="mb-2 block text-sm font-semibold text-slate-200">Start with a YouTube video</label>
+                <div class="input-shell flex flex-col gap-2 rounded-2xl p-2 sm:flex-row sm:items-center">
+                    <div class="flex min-w-0 flex-1 items-center gap-3 px-3">
+                        <i class="fa-brands fa-youtube shrink-0 text-xl text-red-400" aria-hidden="true"></i>
+                        <input type="url" name="link" id="link" value="{{ submitted_url|default:'' }}" placeholder="Paste a YouTube video URL..." required inputmode="url" autocomplete="url" class="min-w-0 flex-1 bg-transparent py-3 text-sm text-white outline-none placeholder:text-slate-500 sm:text-base">
+                    </div>
+                    <button type="submit" aria-label="Validate YouTube video link" class="primary-button min-h-12 justify-center px-5 text-sm sm:min-w-40">
+                        <span>Explore video</span>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </button>
                 </div>
-            </div>
-            {% endif %}
-        </div>
-
-        <!-- video status and actions -->
-        <div class="flex min-w-0 flex-col gap-3">
-            {% if video %}
-            <span class="w-fit rounded-full bg-emerald-500/15 px-3 py-1 text-sm text-emerald-300">
-                Video data retrieved
-            </span>
-            <h3 class="truncate text-lg font-semibold">{{ video.title }}</h3>
-            <p class="line-clamp-3 text-sm text-gray-400">{{ video.description|default:"No description available." }}</p>
-            <div class="flex flex-wrap gap-2 text-sm">
-                {% if video.view_count %}
-                <span class="rounded-full bg-gray-900 px-3 py-1 text-gray-400">{{ video.view_count }} views</span>
-                {% endif %}
-                {% if video.duration_seconds %}
-                <span class="rounded-full bg-gray-900 px-3 py-1 text-gray-400">{{ video.duration_seconds }} seconds</span>
-                {% endif %}
-            </div>
-            {% elif youtube_video_id %}
-            <span class="w-fit rounded-full bg-emerald-500/15 px-3 py-1 text-sm text-emerald-300">
-                Link validated
-            </span>
-            <h3 class="text-lg font-semibold">YouTube video preview</h3>
-            <p class="text-sm leading-relaxed text-gray-400">
-                The URL format is valid. Video metadata, transcript retrieval, AI analysis, and article generation are not connected yet.
-            </p>
-            <span class="w-fit rounded-full bg-gray-900 px-3 py-1 text-xs text-gray-400">Video ID: {{ youtube_video_id }}</span>
-            {% else %}
-            <span class="w-fit rounded-full bg-gray-800 px-3 py-1 text-sm text-gray-400">Ready when you are</span>
-            <h3 class="text-lg font-semibold">Start with a YouTube video</h3>
-            <p class="text-sm leading-relaxed text-gray-400">
-                Paste a video link above. Vidsyra will validate it and prepare a preview. Deeper analysis features are being built next.
-            </p>
-            {% endif %}
-
-            <div class="mt-auto flex flex-wrap gap-2 pt-2">
-                {% if video and video.url %}
-                <a href="{{ video.url }}" target="_blank" rel="noopener noreferrer"
-                    class="rounded-md border border-indigo-500 px-3 py-2 text-sm text-indigo-300 transition-colors hover:bg-indigo-500/10">
-                    Watch on YouTube
-                </a>
-                {% elif submitted_url and youtube_video_id %}
-                <a href="{{ submitted_url }}" target="_blank" rel="noopener noreferrer"
-                    class="rounded-md border border-indigo-500 px-3 py-2 text-sm text-indigo-300 transition-colors hover:bg-indigo-500/10">
-                    Watch on YouTube
-                </a>
-                {% endif %}
-                <span class="self-center text-xs text-gray-500">Analysis tools are coming in a later phase.</span>
-            </div>
-        </div>
-
-        <!-- source information -->
-        <aside class="min-w-0 space-y-3">
-            <h3 class="border-b border-gray-500/30 pb-2 font-semibold text-indigo-400">Quick info</h3>
-            {% if video %}
-            <div>
-                <span class="text-xs text-gray-500">CHANNEL</span>
-                <p class="truncate text-sm">{{ video.channel_title|default:"Unknown" }}</p>
-            </div>
-            <div>
-                <span class="text-xs text-gray-500">PUBLISHED</span>
-                <p class="text-sm">{% if video.published_at %}{{ video.published_at|date:"M d, Y" }}{% else %}Unknown{% endif %}</p>
-            </div>
-            <div>
-                <span class="text-xs text-gray-500">VIDEO ID</span>
-                <p class="break-all text-sm">{{ video.youtube_id }}</p>
-            </div>
-            {% elif youtube_video_id %}
-            <div>
-                <span class="text-xs text-gray-500">VIDEO ID</span>
-                <p class="break-all text-sm">{{ youtube_video_id }}</p>
-            </div>
-            <p class="text-sm text-gray-500">Channel, publication date, and statistics will appear when YouTube metadata integration is implemented.</p>
-            {% else %}
-            <p class="text-sm text-gray-500">Video details will appear here after you submit a link.</p>
-            {% endif %}
-        </aside>
-    </div>
-
-    <!-- transcript -->
-    {% if transcript %}
-    <div class="border-t border-gray-500/30 pt-5 space-y-3">
-
-        <div class="flex items-center justify-between flex-wrap gap-2">
-            <h3 class="font-semibold text-indigo-500">
-                English Transcript
-            </h3>
-
-            <span class="text-xs text-gray-400">
-                {{ transcript.source }}
-            </span>
-        </div>
-
-        <details class="bg-gray-950/40 rounded-lg p-4">
-            <summary class="cursor-pointer text-indigo-400">
-                View full transcript
-            </summary>
-
-            <div class="mt-4 text-sm text-gray-300 whitespace-pre-wrap leading-relaxed max-h-125 overflow-y-auto">{{
-                transcript.text }}</div>
-        </details>
-
-    </div>
-    {% elif transcript_error %}
-    <p class="text-sm text-amber-400">
-        {{ transcript_error }}
-    </p>
-    {% endif %}
-
-    {% if generation_error %}
-    <p class="text-sm text-red-400">
-        {{ generation_error }}
-    </p>
-    {% endif %}
-
-    <!-- generated article preview -->
-    {% if generated_article %}
-    <div class="border-t border-gray-500/30 pt-5 space-y-4">
-
-        <div class="flex justify-between items-center gap-3 flex-wrap">
-            <h2 class="text-xl font-bold text-indigo-500">
-                {{ generated_article.title }}
-            </h2>
-
-            <span class="text-xs bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full">
-                Draft Generated
-            </span>
-        </div>
-
-        <p class="text-gray-400">
-            {{ generated_article.summary }}
-        </p>
-
-        <div>
-            <h3 class="font-semibold text-indigo-400 mb-2">
-                Introduction
-            </h3>
-
-            <p class="text-gray-300 leading-relaxed">
-                {{ generated_article.introduction }}
-            </p>
-        </div>
-
-        <div>
-            <h3 class="font-semibold text-indigo-400 mb-2">
-                Key Takeaways
-            </h3>
-
-            <ul class="list-disc pl-6 space-y-1 text-gray-300">
-                {% for takeaway in generated_article.key_takeaways %}
-                <li>{{ takeaway }}</li>
-                {% endfor %}
-            </ul>
-        </div>
-
-        {% for section in generated_article.sections %}
-        <div>
-            <h3 class="font-semibold text-indigo-400 mb-2">
-                {{ section.heading }}
-            </h3>
-
-            <p class="text-gray-300 leading-relaxed whitespace-pre-line">
-                {{ section.content }}
-            </p>
-        </div>
-        {% endfor %}
-
-        <p class="text-xs text-gray-500">
-            {{ generated_article.reading_time_minutes }} min read
-            · Saved as draft
-        </p>
-
-    </div>
-    {% endif %}
-
-
-    <!-- output suggestions -->
-    <div class="border-t border-gray-500/30 pt-5 space-y-4">
-
-        <div class="flex items-center justify-between">
-            <h3 class="font-semibold text-indigo-500">
-                Related Suggestions
-            </h3>
-
-
-
-        </div>
-
-        <!-- suggestion cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-
-
-            {% if suggested_videos %}
-
-            {% for suggestion in suggested_videos %}
-            <a href="{{ suggestion.link }}" target="_blank" rel="noopener noreferrer"
-                class="flex items-center gap-4 overflow-hidden rounded-lg bg-gray-950/20 transition-colors hover:bg-gray-950/40">
-                {% if suggestion.thumbnail_url %}
-                <img src="{{ suggestion.thumbnail_url }}" alt="{{ suggestion.alt|default:suggestion.title }}"
-                    class="aspect-video w-36 rounded-lg object-cover" loading="lazy">
-                {% else %}
-                <div class="flex aspect-video w-36 items-center justify-center rounded-lg bg-gray-900 text-gray-600">
-                    <i class="fa-brands fa-youtube" aria-hidden="true"></i>
-                </div>
-                {% endif %}
-                <p class="line-clamp-2 pr-2 text-gray-300">{{ suggestion.title }}</p>
-            </a>
-            {% endfor %}
-
-            {% else %}
-
-            <div class="text-center text-gray-400 flex gap-2 flex-wrap items-center">
-                <p>
-                    No suggestions available right now!
+                <p class="mt-3 flex items-center gap-2 text-xs leading-5 text-slate-500">
+                    <i class="fa-solid fa-shield-halved text-emerald-400" aria-hidden="true"></i>
+                    Paste a public YouTube link. Vidsyra currently checks the URL and prepares an embedded preview; analysis features are being developed.
                 </p>
+            </form>
 
-            </div>
-
+            {% if error %}
+                <p class="mt-4 rounded-xl border border-rose-300/20 bg-rose-400/10 px-4 py-3 text-sm text-rose-200" role="alert">{{ error }}</p>
+            {% elif link_validated %}
+                <p class="mt-4 rounded-xl border border-emerald-300/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-200" role="status">
+                    <i class="fa-solid fa-circle-check mr-2" aria-hidden="true"></i>
+                    This looks like a supported YouTube URL. Your preview is ready below.
+                </p>
             {% endif %}
 
+            <div class="mt-7 flex flex-wrap gap-2">
+                <span class="feature-chip"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> AI-powered learning</span>
+                <span class="feature-chip"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Structured articles</span>
+                <span class="feature-chip"><i class="fa-solid fa-compass" aria-hidden="true"></i> Related discoveries</span>
+            </div>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-md lg:max-w-none">
+            <div class="hero-visual-card relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-slate-950/70 p-5 shadow-2xl shadow-black/30 sm:p-6">
+                <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                    <div class="flex items-center gap-2"><span class="size-2 rounded-full bg-rose-400"></span><span class="size-2 rounded-full bg-amber-300"></span><span class="size-2 rounded-full bg-emerald-400"></span></div>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Learning workspace</span>
+                </div>
+                <div class="mt-5 flex aspect-video items-center justify-center overflow-hidden rounded-xl border border-indigo-300/10 bg-linear-to-br from-indigo-950 via-slate-900 to-violet-950">
+                    <div class="text-center">
+                        <div class="mx-auto flex size-16 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06] text-3xl text-indigo-200 shadow-xl shadow-indigo-950/40"><i class="fa-solid fa-play" aria-hidden="true"></i></div>
+                        <p class="mt-4 text-sm font-semibold text-slate-200">One video. More ways to learn.</p>
+                        <p class="mt-1 text-xs text-slate-500">Your learning space starts here</p>
+                    </div>
+                </div>
+                <div class="mt-4 grid grid-cols-3 gap-2">
+                    <div class="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3 text-center"><i class="fa-solid fa-eye text-indigo-300" aria-hidden="true"></i><p class="mt-2 text-[10px] font-semibold text-slate-400">Explore</p></div>
+                    <div class="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3 text-center"><i class="fa-solid fa-brain text-violet-300" aria-hidden="true"></i><p class="mt-2 text-[10px] font-semibold text-slate-400">Understand</p></div>
+                    <div class="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3 text-center"><i class="fa-solid fa-book-open text-cyan-300" aria-hidden="true"></i><p class="mt-2 text-[10px] font-semibold text-slate-400">Revisit</p></div>
+                </div>
+                <div class="absolute -right-8 -top-8 size-28 rounded-full bg-indigo-500/20 blur-3xl" aria-hidden="true"></div>
+            </div>
+            <div class="pointer-events-none absolute -bottom-5 -left-5 hidden rounded-2xl border border-white/10 bg-[#171d35]/95 px-4 py-3 shadow-xl sm:block">
+                <div class="flex items-center gap-3"><span class="flex size-9 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-300"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span><div><p class="text-xs font-bold text-white">Ideas into insight</p><p class="mt-0.5 text-[10px] text-slate-500">Designed for curious minds</p></div></div>
+            </div>
         </div>
     </div>
 </section>
 
+<div id="loading-circle" class="load" role="status" aria-label="Validating YouTube link"><span class="sr-only">Validating video link...</span></div>
 
+<section class="mt-8 grid gap-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(17rem,0.75fr)]" aria-label="Video workspace">
+    <div class="surface-card min-w-0 p-4 sm:p-6">
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <div><p class="section-kicker">Your workspace</p><h2 class="mt-1 text-xl font-bold text-white">Video preview</h2></div>
+            {% if youtube_video_id or video %}<span class="status-pill status-pill-success"><span class="size-1.5 rounded-full bg-emerald-400"></span> Preview ready</span>{% else %}<span class="status-pill">Waiting for a link</span>{% endif %}
+        </div>
+
+        {% if video %}
+            <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/{{ video.youtube_id }}" title="{{ video.title|default:'YouTube video preview' }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        {% elif youtube_video_id %}
+            <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/{{ youtube_video_id }}" title="YouTube video preview" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        {% else %}
+            <div class="video-empty-state"><div class="flex size-16 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-2xl text-slate-500"><i class="fa-brands fa-youtube" aria-hidden="true"></i></div><h3 class="mt-4 font-semibold text-slate-200">Your video will appear here</h3><p class="mt-2 max-w-sm text-center text-sm leading-6 text-slate-500">Paste a YouTube link above to validate it and load an embedded preview.</p></div>
+        {% endif %}
+
+        {% if submitted_url and youtube_video_id %}
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-3"><p class="break-all text-xs text-slate-500">Video ID: <span class="font-mono text-slate-400">{{ youtube_video_id }}</span></p><a href="{{ submitted_url }}" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-indigo-300 transition-colors hover:text-indigo-200">Watch on YouTube <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-xs" aria-hidden="true"></i></a></div>
+        {% elif video and video.url %}
+            <div class="mt-4"><a href="{{ video.url }}" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-indigo-300 transition-colors hover:text-indigo-200">Watch on YouTube <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-xs" aria-hidden="true"></i></a></div>
+        {% endif %}
+    </div>
+
+    <aside class="surface-card flex min-w-0 flex-col p-4 sm:p-6">
+        <p class="section-kicker">Video information</p><h2 class="mt-1 text-xl font-bold text-white">Quick details</h2>
+        {% if video %}
+            <dl class="mt-6 space-y-5">
+                <div><dt class="meta-label">Title</dt><dd class="mt-1 text-sm font-semibold text-slate-200">{{ video.title }}</dd></div>
+                <div><dt class="meta-label">Channel</dt><dd class="mt-1 text-sm text-slate-300">{{ video.channel_title|default:"Unknown" }}</dd></div>
+                <div><dt class="meta-label">Published</dt><dd class="mt-1 text-sm text-slate-300">{% if video.published_at %}{{ video.published_at|date:"M d, Y" }}{% else %}Unknown{% endif %}</dd></div>
+                {% if video.view_count %}<div><dt class="meta-label">Views</dt><dd class="mt-1 text-sm text-slate-300">{{ video.view_count }}</dd></div>{% endif %}
+                {% if video.duration_seconds %}<div><dt class="meta-label">Duration</dt><dd class="mt-1 text-sm text-slate-300">{{ video.duration_seconds }} seconds</dd></div>{% endif %}
+            </dl>
+            {% if video.description %}<p class="mt-5 border-t border-white/[0.07] pt-4 text-sm leading-6 text-slate-400">{{ video.description }}</p>{% endif %}
+        {% elif youtube_video_id %}
+            <div class="mt-6 rounded-xl border border-emerald-300/10 bg-emerald-300/[0.04] p-4"><p class="text-sm font-semibold text-emerald-200">URL format validated</p><p class="mt-2 break-all font-mono text-xs text-slate-400">{{ youtube_video_id }}</p></div>
+            <p class="mt-4 text-sm leading-6 text-slate-500">Channel details, publication date, and video statistics will appear when YouTube metadata integration is connected.</p>
+        {% else %}
+            <div class="mt-6 rounded-xl border border-white/[0.07] bg-white/[0.025] p-4"><i class="fa-solid fa-circle-info text-indigo-300" aria-hidden="true"></i><p class="mt-3 text-sm leading-6 text-slate-400">Video metadata will be displayed here after you submit a link.</p></div>
+        {% endif %}
+        <div class="mt-auto border-t border-white/[0.07] pt-5"><p class="text-xs leading-5 text-slate-500">Video metadata and AI analysis are not connected yet. They will be introduced in upcoming development phases.</p></div>
+    </aside>
+</section>
+
+{% if transcript %}
+<section class="surface-card mt-6 p-5 sm:p-6">
+    <div class="flex flex-wrap items-center justify-between gap-3"><div><p class="section-kicker">Accessibility &amp; understanding</p><h2 class="mt-1 text-xl font-bold text-white">Video transcript</h2></div><span class="status-pill">{{ transcript.source }}</span></div>
+    <details class="mt-5 rounded-xl border border-white/[0.07] bg-black/10 p-4"><summary class="cursor-pointer text-sm font-semibold text-indigo-300">Read transcript</summary><div class="mt-4 max-h-96 overflow-y-auto whitespace-pre-wrap text-sm leading-7 text-slate-300">{{ transcript.text }}</div></details>
+</section>
+{% elif transcript_error %}
+<p class="mt-5 rounded-xl border border-amber-300/15 bg-amber-300/[0.06] px-4 py-3 text-sm text-amber-200" role="status">{{ transcript_error }}</p>
+{% endif %}
+
+{% if generation_error %}<p class="mt-5 rounded-xl border border-rose-300/15 bg-rose-300/[0.06] px-4 py-3 text-sm text-rose-200" role="alert">{{ generation_error }}</p>{% endif %}
+
+{% if generated_article %}
+<section class="surface-card mt-6 p-5 sm:p-7">
+    <div class="flex flex-wrap items-start justify-between gap-3"><div><p class="section-kicker">Generated learning note</p><h2 class="mt-1 text-2xl font-bold text-white">{{ generated_article.title }}</h2></div><span class="status-pill status-pill-success">Draft generated</span></div>
+    <p class="mt-4 leading-7 text-slate-300">{{ generated_article.summary }}</p>
+    <div class="mt-6 space-y-6">
+        <div><h3 class="font-bold text-indigo-200">Introduction</h3><p class="mt-2 leading-7 text-slate-300">{{ generated_article.introduction }}</p></div>
+        <div><h3 class="font-bold text-indigo-200">Key takeaways</h3><ul class="mt-2 list-disc space-y-2 pl-5 leading-7 text-slate-300">{% for takeaway in generated_article.key_takeaways %}<li>{{ takeaway }}</li>{% endfor %}</ul></div>
+        {% for section in generated_article.sections %}<div><h3 class="font-bold text-indigo-200">{{ section.heading }}</h3><p class="mt-2 whitespace-pre-line leading-7 text-slate-300">{{ section.content }}</p></div>{% endfor %}
+    </div>
+    <p class="mt-7 border-t border-white/[0.07] pt-4 text-xs text-slate-500">{{ generated_article.reading_time_minutes }} min read · Saved as draft</p>
+</section>
+{% endif %}
+
+<section class="mt-8">
+    <div class="mb-4"><p class="section-kicker">Keep exploring</p><h2 class="mt-1 text-xl font-bold text-white">Related discoveries</h2></div>
+    {% if suggested_videos %}
+        <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {% for suggestion in suggested_videos %}
+                <a href="{{ suggestion.link }}" target="_blank" rel="noopener noreferrer" class="suggestion-card">
+                    {% if suggestion.thumbnail_url %}<img src="{{ suggestion.thumbnail_url }}" alt="{{ suggestion.alt|default:suggestion.title }}" loading="lazy" class="aspect-video w-24 shrink-0 rounded-lg object-cover">{% else %}<span class="flex aspect-video w-24 shrink-0 items-center justify-center rounded-lg bg-white/[0.04] text-xl text-slate-500"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>{% endif %}
+                    <span class="line-clamp-2 text-sm font-medium text-slate-300">{{ suggestion.title }}</span>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="surface-card flex flex-col items-start gap-3 p-5 sm:flex-row sm:items-center"><span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-indigo-400/10 text-indigo-300"><i class="fa-solid fa-compass" aria-hidden="true"></i></span><div><h3 class="font-semibold text-slate-200">Suggestions will live here</h3><p class="mt-1 text-sm leading-6 text-slate-500">Once video analysis and recommendation services are connected, you’ll find related talks, explainers, and deeper dives in this space.</p></div></div>
+    {% endif %}
+</section>
 {% endblock main %}
 
 {% block javascript %}

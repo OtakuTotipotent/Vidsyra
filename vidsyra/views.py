@@ -9,19 +9,34 @@ def home(request):
     """Render the homepage and perform safe URL-shape validation on submit."""
     context = {
         "page_title": "Explore the intelligence behind YouTube videos",
+        "page_description": "Turn YouTube videos into a clearer learning experience with Vidsyra.",
         "submitted_url": "",
+        "youtube_video_id": None,
+        "link_validated": False,
     }
 
     if request.method == "POST":
-        submitted_url = request.POST.get("link", "").strip()
+        # Keep the primary field name stable while accepting common aliases for
+        # progressive enhancement and older forms during the UI refactor.
+        submitted_url = (
+            request.POST.get("link")
+            or request.POST.get("youtube_url")
+            or request.POST.get("video_url")
+            or request.POST.get("url")
+            or ""
+        ).strip()
         context["submitted_url"] = submitted_url
 
-        try:
-            context["youtube_video_id"] = extract_youtube_video_id(submitted_url)
-        except ValueError as exc:
-            context["error"] = str(exc)
-    else:
-        context["link_validated"] = True
+        if not submitted_url:
+            context["error"] = "Paste a YouTube video URL to continue."
+        else:
+            try:
+                video_id = extract_youtube_video_id(submitted_url)
+            except ValueError as exc:
+                context["error"] = str(exc)
+            else:
+                context["youtube_video_id"] = video_id
+                context["link_validated"] = True
 
     return render(request, "home.html", context)
 
@@ -71,8 +86,5 @@ def signup(request):
     return render(
         request,
         "auth/signup.html",
-        {
-            "page_title": "Create your Vidsyra account",
-            "authentication_available": False,
-        },
+        {"page_title": "Create your Vidsyra account", "authentication_available": False},
     )

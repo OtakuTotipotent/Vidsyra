@@ -4,7 +4,7 @@ Unlock the intelligence behind every video — explore, analyze, learn, create, 
 
 Vidsyra is a Django-based education platform being built around YouTube video inputs. Its planned workflow is to validate a video link, retrieve permitted video information and transcript content, generate structured learning articles, and help users discover related learning resources.
 
-> **Project under development**
+> **Development status:** Phase 01 (codebase stabilization) is complete pending a final local regression-test rerun. Phase 02 (responsive UI and shared-component refinement) is now in progress. Video metadata retrieval, transcript processing, AI generation, persistent articles, authentication, and downloads are not yet implemented in this consolidated two-app codebase.
 
 ## Technology
 
@@ -75,9 +75,30 @@ package.json
 
 The project intentionally uses only two Django apps: `config` and `vidsyra`. Feature areas will be organized into Python modules and directories inside `vidsyra`, rather than creating additional Django apps.
 
+## Current UI baseline (Phase 02)
+
+- Responsive desktop/mobile navigation with an accessible native mobile menu.
+- Consistent dark visual system, gradient accents, surface components, focus states, and reduced-motion support.
+- Refined homepage video-input and preview workspace.
+- Article library and article-details pages explicitly identify their static content as samples.
+- Updated login, signup, About, and footer layouts.
+- Custom SVG favicon and article typography/table-of-contents styling.
+
+## Phase 01 baseline
+
+The current baseline includes:
+
+- Django settings driven by environment variables.
+- Consistent routes and page views for home, articles, article details, about, login, and signup.
+- Server-side validation of supported YouTube URL formats (no API request is made).
+- A YouTube embed preview after URL validation.
+- Corrected Tailwind CSS source/build paths and the Inter font configuration.
+- Initial page-rendering and YouTube URL-validation tests.
+
 ## Important notes
 
 - A valid URL shape does not prove that a video exists, is public, or can be processed. Those checks require the later YouTube integration.
+- The homepage exposes `link_validated` as an explicit boolean on both GET and POST responses; a valid submitted link changes it to `True`.
 - Login and signup pages are design placeholders; they do not create accounts or authenticate users yet.
 - The article collection and article details currently display editorial prototype content, not database-backed generated articles.
 - Video downloading must be designed for content the user owns or is authorized to download, subject to the source platform's terms and applicable law.

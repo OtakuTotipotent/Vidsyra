@@ -49,11 +49,9 @@ CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS")
 
 YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY", "").strip() or None
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "").strip() or None
-OPENROUTER_MODEL = (
-    os.getenv("OPENROUTER_MODEL", "openrouter/free").strip() or "openrouter/free"
-)
+OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "openrouter/free").strip() or "openrouter/free"
 
-# Application definition
+# Application definition. Vidsyra intentionally remains a single feature app.
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -61,7 +59,6 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    # Vidsyra applications
     "vidsyra.apps.VidsyraConfig",
 ]
 
@@ -96,7 +93,8 @@ TEMPLATES = [
 WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
 
-# SQLite remains the local development database for Phase 01. MongoDB will be integrated in a later phase.
+# SQLite remains the local development database for Phase 01. MongoDB is a
+# separate architecture decision and will be integrated in a later phase.
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",

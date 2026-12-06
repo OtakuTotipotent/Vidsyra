@@ -10,6 +10,11 @@ class PageRenderingTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Unlock the Intelligence Behind Every Video")
 
+    def test_homepage_initially_has_no_validated_video(self):
+        response = self.client.get(reverse("home"))
+        self.assertFalse(response.context["link_validated"])
+        self.assertIsNone(response.context["youtube_video_id"])
+
     def test_blogs_page_renders(self):
         response = self.client.get(reverse("blogs"))
         self.assertEqual(response.status_code, 200)
@@ -78,7 +83,10 @@ class YouTubeUrlValidationTests(TestCase):
             {"link": f"https://youtu.be/{self.VIDEO_ID}"},
         )
         self.assertEqual(response.status_code, 200)
-        self.assertTrue(response.context["link_validated"])
+        self.assertTrue(
+            response.context["link_validated"],
+            msg=f"Homepage did not validate the submitted URL. Error: {response.context.get('error', 'No validation error was provided.')}",
+        )
         self.assertEqual(response.context["youtube_video_id"], self.VIDEO_ID)
         self.assertContains(response, f"/embed/{self.VIDEO_ID}")
 
@@ -88,6 +96,4 @@ class YouTubeUrlValidationTests(TestCase):
             {"link": "https://example.com/not-a-youtube-video"},
         )
         self.assertEqual(response.status_code, 200)
-        self.assertContains(
-            response, "does not look like a supported YouTube video URL"
-        )
+        self.assertContains(response, "does not look like a supported YouTube video URL")

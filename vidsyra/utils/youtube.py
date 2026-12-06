@@ -48,6 +48,8 @@ def extract_youtube_video_id(raw_url: str) -> str:
                 candidate = path_parts[1]
 
     if not candidate or not _VIDEO_ID_PATTERN.fullmatch(candidate):
-        raise ValueError("That link does not look like a supported YouTube video URL.")
+        raise ValueError(
+            "That link does not look like a supported YouTube video URL."
+        )
 
     return candidate

@@ -1,24 +1,35 @@
 {% with request.resolver_match.url_name as url_name %}
-
-<nav class="sticky top-0 z-50 border-b border-gray-800/70 bg-gray-950/70 shadow-sm shadow-gray-950/30 backdrop-blur-md" aria-label="Main navigation">
-
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 p-4">
-        <a href="{% url 'home' %}" class="shrink-0 select-none" aria-label="Vidsyra home">
-            <span class="inline-block rounded-sm bg-indigo-600 px-2 py-1 text-center font-bold text-gray-950">V</span>
-            <span class="px-2 font-bold tracking-wide text-indigo-400">VIDSYRA</span>
+<header class="sticky top-0 z-50 border-b border-white/[0.07] bg-[#080b16]/85 backdrop-blur-xl">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8" aria-label="Main navigation">
+        <a href="{% url 'home' %}" class="group inline-flex shrink-0 items-center gap-2.5" aria-label="Vidsyra home">
+            <span class="flex size-9 items-center justify-center rounded-xl bg-linear-to-br from-indigo-400 to-violet-600 text-lg font-black text-white shadow-lg shadow-indigo-950/60 transition-transform group-hover:-rotate-6">V</span>
+            <span class="text-lg font-extrabold tracking-[0.16em] text-white">VIDSYRA</span>
         </a>
 
-        <div class="flex items-center gap-2 text-sm sm:gap-4">
-            <a href="{% url 'home' %}" class="rounded-md px-2 py-1 transition-colors {% if url_name == 'home' %}font-semibold text-indigo-300{% else %}text-gray-200 hover:text-indigo-300{% endif %}" {% if url_name == 'home' %}aria-current="page"{% endif %}>Home</a>
-
-            <a href="{% url 'blogs' %}" class="rounded-md px-2 py-1 transition-colors {% if url_name == 'blogs' or url_name == 'blog-details' or url_name == 'blog-detail' %}font-semibold text-indigo-300{% else %}text-gray-200 hover:text-indigo-300{% endif %}" {% if url_name == 'blogs' or url_name == 'blog-details' or url_name == 'blog-detail' %}aria-current="page"{% endif %}>Articles</a>
-
-            <a href="{% url 'about' %}" class="hidden rounded-md px-2 py-1 text-gray-200 transition-colors hover:text-indigo-300 sm:inline-block {% if url_name == 'about' %}font-semibold text-indigo-300{% endif %}" {% if url_name == 'about' %}aria-current="page"{% endif %}>About</a>
-            
-            <a href="{% url 'login' %}" class="rounded-md border border-indigo-500/40 px-3 py-1.5 text-indigo-300 transition-colors hover:border-indigo-400 hover:bg-indigo-500/10">Log in</a>
+        <div class="hidden items-center gap-1 md:flex">
+            <a href="{% url 'home' %}" class="nav-link {% if url_name == 'home' %}nav-link-active{% endif %}" {% if url_name == 'home' %}aria-current="page"{% endif %}>Home</a>
+            <a href="{% url 'blogs' %}" class="nav-link {% if url_name == 'blogs' or url_name == 'blog-details' or url_name == 'blog-detail' %}nav-link-active{% endif %}" {% if url_name == 'blogs' or url_name == 'blog-details' or url_name == 'blog-detail' %}aria-current="page"{% endif %}>Articles</a>
+            <a href="{% url 'about' %}" class="nav-link {% if url_name == 'about' %}nav-link-active{% endif %}" {% if url_name == 'about' %}aria-current="page"{% endif %}>About</a>
         </div>
-    </div>
 
-</nav>
+        <div class="hidden items-center gap-2 md:flex">
+            <a href="{% url 'login' %}" class="rounded-xl px-4 py-2 text-sm font-semibold text-slate-300 transition-colors hover:bg-white/[0.06] hover:text-white">Log in</a>
+            <a href="{% url 'signup' %}" class="primary-button px-4 py-2 text-sm">Get started <i class="fa-solid fa-arrow-right ml-1.5 text-xs" aria-hidden="true"></i></a>
+        </div>
 
+        <details class="mobile-menu relative md:hidden">
+            <summary class="flex size-10 cursor-pointer list-none items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-200 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400" aria-label="Open navigation menu">
+                <i class="fa-solid fa-bars text-lg" aria-hidden="true"></i>
+            </summary>
+            <div class="absolute right-0 top-12 z-50 w-56 rounded-2xl border border-white/10 bg-[#111629] p-2 shadow-2xl shadow-black/50">
+                <a href="{% url 'home' %}" class="mobile-nav-link">Home</a>
+                <a href="{% url 'blogs' %}" class="mobile-nav-link">Articles</a>
+                <a href="{% url 'about' %}" class="mobile-nav-link">About</a>
+                <div class="my-2 border-t border-white/10"></div>
+                <a href="{% url 'login' %}" class="mobile-nav-link">Log in</a>
+                <a href="{% url 'signup' %}" class="mobile-nav-link mobile-nav-cta">Get started <i class="fa-solid fa-arrow-right ml-2 text-xs" aria-hidden="true"></i></a>
+            </div>
+        </details>
+    </nav>
+</header>
 {% endwith %}
