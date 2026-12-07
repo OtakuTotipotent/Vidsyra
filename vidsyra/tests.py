@@ -1,14 +1,17 @@
-from django.test import TestCase
+from django.test import SimpleTestCase
 from django.urls import reverse
 
 from .utils.youtube import extract_youtube_video_id
 
 
-class PageRenderingTests(TestCase):
+class PageRenderingTests(SimpleTestCase):
     def test_homepage_renders(self):
         response = self.client.get(reverse("home"))
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Unlock the Intelligence Behind Every Video")
+        self.assertContains(
+            response,
+            "Unlock the Intelligence Behind Every Video",
+        )
 
     def test_homepage_initially_has_no_validated_video(self):
         response = self.client.get(reverse("home"))
@@ -20,13 +23,16 @@ class PageRenderingTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Explore. Discover.")
 
-    def test_blog_details_preview_renders(self):
-        response = self.client.get(reverse("blog-details"))
+    def test_article_details_preview_renders(self):
+        response = self.client.get(reverse("article-details"))
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Understanding Artificial Intelligence")
+        self.assertContains(
+            response,
+            "Understanding Artificial Intelligence",
+        )
 
     def test_slug_article_route_renders_preview(self):
-        response = self.client.get(reverse("blog-detail", args=["sample-article"]))
+        response = self.client.get(reverse("article-detail", args=["sample-article"]))
         self.assertEqual(response.status_code, 200)
 
     def test_about_page_renders(self):
@@ -38,13 +44,15 @@ class PageRenderingTests(TestCase):
     def test_login_and_signup_pages_render_without_submitting_credentials(self):
         login_response = self.client.get(reverse("login"))
         signup_response = self.client.get(reverse("signup"))
+
         self.assertEqual(login_response.status_code, 200)
         self.assertEqual(signup_response.status_code, 200)
+
         self.assertContains(login_response, "Sign-in is not active yet")
         self.assertContains(signup_response, "registration is not active yet")
 
 
-class YouTubeUrlValidationTests(TestCase):
+class YouTubeUrlValidationTests(SimpleTestCase):
     VIDEO_ID = "dQw4w9WgXcQ"
 
     def test_extracts_watch_url(self):
@@ -62,6 +70,7 @@ class YouTubeUrlValidationTests(TestCase):
             extract_youtube_video_id(f"https://youtube.com/shorts/{self.VIDEO_ID}"),
             self.VIDEO_ID,
         )
+
         self.assertEqual(
             extract_youtube_video_id(
                 f"https://www.youtube-nocookie.com/embed/{self.VIDEO_ID}"
@@ -82,12 +91,22 @@ class YouTubeUrlValidationTests(TestCase):
             reverse("home"),
             {"link": f"https://youtu.be/{self.VIDEO_ID}"},
         )
+
         self.assertEqual(response.status_code, 200)
+
         self.assertTrue(
             response.context["link_validated"],
-            msg=f"Homepage did not validate the submitted URL. Error: {response.context.get('error', 'No validation error was provided.')}",
+            msg=(
+                "Homepage did not validate the submitted URL. "
+                f"Error: {response.context.get('error', 'No error provided.')}"
+            ),
         )
-        self.assertEqual(response.context["youtube_video_id"], self.VIDEO_ID)
+
+        self.assertEqual(
+            response.context["youtube_video_id"],
+            self.VIDEO_ID,
+        )
+
         self.assertContains(response, f"/embed/{self.VIDEO_ID}")
 
     def test_homepage_post_reports_invalid_video_url(self):
@@ -95,5 +114,10 @@ class YouTubeUrlValidationTests(TestCase):
             reverse("home"),
             {"link": "https://example.com/not-a-youtube-video"},
         )
+
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "does not look like a supported YouTube video URL")
+
+        self.assertContains(
+            response,
+            "does not look like a supported YouTube video URL",
+        )
