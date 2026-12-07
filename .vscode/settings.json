@@ -43,6 +43,7 @@
         "runserver",
         "Scrapy",
         "sdist",
+        "showmigrations",
         "Spyder",
         "spyderproject",
         "spyproject",

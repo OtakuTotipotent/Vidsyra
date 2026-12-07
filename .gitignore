@@ -226,3 +226,11 @@ __marimo__/
 # Generated Django assets and user uploads
 /staticfiles/
 /media/
+
+# Local development and test artifacts
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.log
+.DS_Store
+Thumbs.db

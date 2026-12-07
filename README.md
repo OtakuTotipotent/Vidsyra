@@ -4,7 +4,7 @@ Unlock the intelligence behind every video — explore, analyze, learn, create, 
 
 Vidsyra is a Django-based education platform being built around YouTube video inputs. Its planned workflow is to validate a video link, retrieve permitted video information and transcript content, generate structured learning articles, and help users discover related learning resources.
 
-> **Development status:** Phase 01 (codebase stabilization) is complete pending a final local regression-test rerun. Phase 02 (responsive UI and shared-component refinement) is now in progress. Video metadata retrieval, transcript processing, AI generation, persistent articles, authentication, and downloads are not yet implemented in this consolidated two-app codebase.
+> **Development status:** Phase 01 (codebase stabilization), Phase 02 (UI refinement), and Phase 03 (MongoDB integration and database architecture) are implemented. Persistent models now cover videos, articles, article sections, video analysis, processing jobs, bookmarks, and video recommendations. API integrations, transcript processing, AI generation, and authentication workflows are upcoming.
 
 ## Technology
 
@@ -12,34 +12,87 @@ Vidsyra is a Django-based education platform being built around YouTube video in
 - Django HTML Templates
 - Tailwind CSS 4 and JavaScript
 - Inter font and Font Awesome icons
-- SQLite for the current local development baseline
-- MongoDB, Google/YouTube APIs, and OpenRouter are planned integrations
+- MongoDB Atlas with the official Django MongoDB Backend
+- Google/YouTube APIs, and OpenRouter are planned integrations
 
 ## Local setup (Windows PowerShell)
 
-Run these commands from the directory containing `manage.py`.
+Run the following commands from the project directory containing `manage.py`.
+
+### 1. Create and activate a virtual environment
 
 ```powershell
-# Create and activate a virtual environment
 py -m venv .venv
 .venv\Scripts\Activate.ps1
+```
 
-# Install Python dependencies
+### 2. Install dependencies
+
+```powershell
 python -m pip install --upgrade pip
 pip install -r requirements.txt
-
-# Create local environment configuration
-Copy-Item .env.example .env
-
-# Install frontend build dependencies
 npm install
+```
 
-# Compile Tailwind CSS once
+### 3. Configure the environment
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Set a unique `SECRET_KEY` in `.env` before deploying. Do not commit `.env` or real API credentials.
+
+### 4. Build the frontend assets
+
+Compile Tailwind CSS once:
+
+```powershell
 npm run build
+```
 
-# Optional: keep Tailwind compiling while you edit templates/CSS
+Or keep Tailwind compiling while you edit templates and CSS:
+
+```powershell
 npm run tailwind
 ```
+
+### 5. Prepare the database and verify the application
+
+Run these commands with the virtual environment activated:
+
+```powershell
+# Check Django configuration
+python manage.py check
+
+# Generate migrations for the Vidsyra models
+python manage.py makemigrations vidsyra
+
+# Apply migrations to MongoDB
+python manage.py migrate
+
+# Inspect migration status
+python manage.py showmigrations
+
+# Run the complete test suite
+python manage.py test -v 2
+```
+
+Django will generate:
+
+```text
+vidsyra/
+└── migrations/
+    ├── __init__.py
+    └── 0001_initial.py
+```
+
+### 6. Start the development server
+
+```powershell
+python manage.py runserver
+```
+
+Open <http://127.0.0.1:8000/> in your browser.
 
 Set a unique `SECRET_KEY` in `.env` before deploying. Do not commit `.env` or real API credentials. The development settings have a local-only fallback secret so a fresh checkout can render pages before credentials are configured; production mode refuses to start without a real secret key.
 
@@ -75,25 +128,32 @@ package.json
 
 The project intentionally uses only two Django apps: `config` and `vidsyra`. Feature areas will be organized into Python modules and directories inside `vidsyra`, rather than creating additional Django apps.
 
-## Current UI baseline (Phase 02)
+## Database architecture
 
-- Responsive desktop/mobile navigation with an accessible native mobile menu.
-- Consistent dark visual system, gradient accents, surface components, focus states, and reduced-motion support.
-- Refined homepage video-input and preview workspace.
-- Article library and article-details pages explicitly identify their static content as samples.
-- Updated login, signup, About, and footer layouts.
-- Custom SVG favicon and article typography/table-of-contents styling.
+Vidsyra uses MongoDB Atlas through the official Django MongoDB Backend.
 
-## Phase 01 baseline
+The `vidsyra` application currently defines these models:
 
-The current baseline includes:
+| Model | Purpose |
+| --- | --- |
+| Video | YouTube video metadata and ownership |
+| Article | Generated educational articles |
+| ArticleSection | Ordered article content |
+| VideoAnalysis | Transcript and AI analysis data |
+| ProcessingJob | Tracks processing and generation tasks |
+| Bookmark | User-saved articles |
+| VideoRecommendation | Related video recommendations |
 
-- Django settings driven by environment variables.
-- Consistent routes and page views for home, articles, article details, about, login, and signup.
-- Server-side validation of supported YouTube URL formats (no API request is made).
-- A YouTube embed preview after URL validation.
-- Corrected Tailwind CSS source/build paths and the Inter font configuration.
-- Initial page-rendering and YouTube URL-validation tests.
+Django's built-in authentication models are used for user accounts.
+
+Major records are stored in separate MongoDB collections. Relationships use Django relational fields, while flexible metadata and AI results use JSON fields.
+
+Run migrations after changing models:
+
+```powershell
+python manage.py makemigrations vidsyra
+python manage.py migrate
+```
 
 ## Important notes
 
